@@ -114,6 +114,10 @@ case "$CMD" in
     ./scripts/audit-honey-files.sh
     ;;
 
+  canary:status)
+    ./scripts/canary-status.sh
+    ;;
+
   audit:all)
     ./scripts/audit-all.sh
     ;;
@@ -196,6 +200,7 @@ Mirrorwall commands:
   mirrorwall status --json
   mirrorwall audit
   mirrorwall audit:files
+  mirrorwall canary:status
   mirrorwall audit:all
   mirrorwall exposure:classify
   mirrorwall exposure:json

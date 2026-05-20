@@ -22,6 +22,7 @@ Run from the repo root:
 ./bin/mirrorwall status --json
 ./bin/mirrorwall audit
 ./bin/mirrorwall audit:files
+./bin/mirrorwall canary:status
 ./bin/mirrorwall audit:all
 ./bin/mirrorwall exposure:classify
 ./bin/mirrorwall exposure:json

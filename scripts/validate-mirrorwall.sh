@@ -15,6 +15,7 @@ required_files=(
   detections/rules.yaml
   scripts/audit-exposure.sh
   scripts/audit-honey-files.sh
+  scripts/canary-status.sh
   scripts/audit-all.sh
   scripts/classify-exposure.sh
   scripts/classify-exposure-json.sh
