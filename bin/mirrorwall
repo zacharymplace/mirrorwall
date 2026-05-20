@@ -138,6 +138,10 @@ case "$CMD" in
     ./scripts/risk-summary.sh
     ;;
 
+  risk:top)
+    ./scripts/risk-top.sh
+    ;;
+
   incident)
     SUBCMD="${2:-new}"
     if [ "$SUBCMD" != "new" ]; then
@@ -170,6 +174,7 @@ Mirrorwall commands:
   mirrorwall risk
   mirrorwall risk:explain
   mirrorwall risk:summary
+  mirrorwall risk:top
   mirrorwall incident new [INCIDENT_ID]
   mirrorwall lockdown
   mirrorwall validate
