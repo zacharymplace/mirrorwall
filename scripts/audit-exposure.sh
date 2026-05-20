@@ -27,8 +27,10 @@ fi
 
 echo
 echo "== Docker published ports =="
-if command -v docker >/dev/null 2>&1; then
-  docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}'
-else
+if ! command -v docker >/dev/null 2>&1; then
   echo "docker not installed."
+elif ! docker info >/dev/null 2>&1; then
+  echo "docker unavailable or daemon not running."
+else
+  docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}'
 fi
