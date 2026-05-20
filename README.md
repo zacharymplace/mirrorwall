@@ -35,6 +35,7 @@ Run from the repo root:
 ./bin/mirrorwall incident new
 ./bin/mirrorwall lockdown
 ./bin/mirrorwall validate
+./bin/mirrorwall release:checkpoint
 ```
 
 The CLI is intentionally local-first in v0.2. It reads inventory files, runs audit scripts, creates incident snapshots, and avoids automated destructive actions.

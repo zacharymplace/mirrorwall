@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "== Mirrorwall Release Checkpoint =="
+echo
+
+echo "== 1. Validate repo structure =="
+./bin/mirrorwall validate
+
+echo
+echo "== 2. Status JSON parse =="
+./bin/mirrorwall status --json | python3 -m json.tool >/dev/null
+echo "Status JSON is valid."
+
+echo
+echo "== 3. Exposure JSON parse =="
+./bin/mirrorwall exposure:json | python3 -m json.tool >/dev/null
+echo "Exposure JSON is valid."
+
+echo
+echo "== 4. Risk explain JSON parse =="
+./bin/mirrorwall risk:explain | python3 -m json.tool >/dev/null
+echo "Risk explanation JSON is valid."
+
+echo
+echo "== 5. Risk summary =="
+./bin/mirrorwall risk:summary
+
+echo
+echo "== 6. Git status =="
+git status --short
+
+echo
+echo "== Release checkpoint completed =="

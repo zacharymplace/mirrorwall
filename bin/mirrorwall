@@ -172,6 +172,10 @@ case "$CMD" in
     ./scripts/validate-mirrorwall.sh
     ;;
 
+  release:checkpoint)
+    ./scripts/release-checkpoint.sh
+    ;;
+
   help|-h|--help)
     cat <<'HELP'
 Mirrorwall commands:
@@ -193,6 +197,7 @@ Mirrorwall commands:
   mirrorwall incident new [INCIDENT_ID]
   mirrorwall lockdown
   mirrorwall validate
+  mirrorwall release:checkpoint
 HELP
     ;;
 
