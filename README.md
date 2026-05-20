@@ -24,6 +24,7 @@ Run from the repo root:
 ./bin/mirrorwall audit:files
 ./bin/mirrorwall audit:all
 ./bin/mirrorwall exposure:classify
+./bin/mirrorwall exposure:json
 ./bin/mirrorwall incident new
 ./bin/mirrorwall lockdown
 ./bin/mirrorwall validate

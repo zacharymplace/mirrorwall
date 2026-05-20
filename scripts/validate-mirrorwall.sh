@@ -15,6 +15,7 @@ required_files=(
   scripts/audit-honey-files.sh
   scripts/audit-all.sh
   scripts/classify-exposure.sh
+  scripts/classify-exposure-json.sh
   scripts/collect-snapshot.sh
   scripts/lockdown-note.sh
   bin/mirrorwall
