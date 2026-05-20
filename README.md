@@ -22,6 +22,7 @@ Run from the repo root:
 ./bin/mirrorwall status --json
 ./bin/mirrorwall audit
 ./bin/mirrorwall audit:files
+./bin/mirrorwall audit:all
 ./bin/mirrorwall incident new
 ./bin/mirrorwall lockdown
 ./bin/mirrorwall validate

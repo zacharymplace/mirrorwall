@@ -61,6 +61,10 @@ case "$CMD" in
     ./scripts/audit-honey-files.sh
     ;;
 
+  audit:all)
+    ./scripts/audit-all.sh
+    ;;
+
   incident)
     SUBCMD="${2:-new}"
     if [ "$SUBCMD" != "new" ]; then
@@ -87,6 +91,7 @@ Mirrorwall commands:
   mirrorwall status --json
   mirrorwall audit
   mirrorwall audit:files
+  mirrorwall audit:all
   mirrorwall incident new [INCIDENT_ID]
   mirrorwall lockdown
   mirrorwall validate

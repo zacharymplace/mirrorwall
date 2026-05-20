@@ -13,6 +13,7 @@ required_files=(
   detections/rules.yaml
   scripts/audit-exposure.sh
   scripts/audit-honey-files.sh
+  scripts/audit-all.sh
   scripts/collect-snapshot.sh
   scripts/lockdown-note.sh
   bin/mirrorwall
