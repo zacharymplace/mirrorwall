@@ -24,6 +24,7 @@ required_files=(
   scripts/review-open.sh
   scripts/review-clear.sh
   scripts/release-checkpoint.sh
+  scripts/release-ready.sh
   scripts/collect-snapshot.sh
   scripts/lockdown-note.sh
   bin/mirrorwall
