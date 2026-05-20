@@ -29,6 +29,7 @@ Run from the repo root:
 ./bin/mirrorwall risk:explain
 ./bin/mirrorwall risk:summary
 ./bin/mirrorwall risk:top
+./bin/mirrorwall review:log
 ./bin/mirrorwall incident new
 ./bin/mirrorwall lockdown
 ./bin/mirrorwall validate

@@ -20,6 +20,7 @@ required_files=(
   scripts/risk-explain.sh
   scripts/risk-summary.sh
   scripts/risk-top.sh
+  scripts/review-log.sh
   scripts/collect-snapshot.sh
   scripts/lockdown-note.sh
   bin/mirrorwall
