@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-./bin/mirrorwall risk:explain | python3 - <<'PY'
+tmp_json="$(mktemp)"
+trap 'rm -f "$tmp_json"' EXIT
+
+./bin/mirrorwall risk:explain > "$tmp_json"
+
+python3 - "$tmp_json" <<'PY'
 import json
 import sys
+from pathlib import Path
 
-data = json.load(sys.stdin)
+data = json.loads(Path(sys.argv[1]).read_text())
 risk = data.get("risk", {})
 items = data.get("review_order", [])
 
