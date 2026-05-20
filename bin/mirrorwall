@@ -118,6 +118,10 @@ case "$CMD" in
     ./scripts/canary-status.sh
     ;;
 
+  canary:template)
+    ./scripts/canary-template.sh
+    ;;
+
   audit:all)
     ./scripts/audit-all.sh
     ;;
@@ -201,6 +205,7 @@ Mirrorwall commands:
   mirrorwall audit
   mirrorwall audit:files
   mirrorwall canary:status
+  mirrorwall canary:template
   mirrorwall audit:all
   mirrorwall exposure:classify
   mirrorwall exposure:json
