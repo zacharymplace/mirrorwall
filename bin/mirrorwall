@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CMD="${1:-status}"
+
+case "$CMD" in
+  status)
+    echo "Mirrorwall Status"
+    echo
+    echo "Mode: ${MIRRORWALL_MODE:-quiet}"
+    echo "Assets tracked: $(grep -c '  - id:' inventory/assets.yaml 2>/dev/null || echo 0)"
+    echo "Services tracked: $(grep -c '  - id:' inventory/services.yaml 2>/dev/null || echo 0)"
+    echo "Canaries mapped: $(grep -c '  - id:' deception/canary-map.yaml 2>/dev/null || echo 0)"
+    echo "Detection rules: $(grep -c '  - id:' detections/rules.yaml 2>/dev/null || echo 0)"
+    echo "Recent incidents: $(find incidents -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')"
+    echo
+    echo "Next recommended action: run ./bin/mirrorwall audit"
+    ;;
+
+  audit)
+    ./scripts/audit-exposure.sh
+    ;;
+
+  incident)
+    SUBCMD="${2:-new}"
+    if [ "$SUBCMD" != "new" ]; then
+      echo "Unknown incident command: $SUBCMD"
+      exit 1
+    fi
+    INCIDENT_ID="${3:-MW-$(date +%Y%m%d-%H%M%S)}"
+    ./scripts/collect-snapshot.sh "$INCIDENT_ID"
+    ;;
+
+  lockdown)
+    ./scripts/lockdown-note.sh
+    ;;
+
+  validate)
+    ./scripts/validate-mirrorwall.sh
+    ;;
+
+  help|-h|--help)
+    cat <<'HELP'
+Mirrorwall commands:
+
+  mirrorwall status
+  mirrorwall audit
+  mirrorwall incident new [INCIDENT_ID]
+  mirrorwall lockdown
+  mirrorwall validate
+HELP
+    ;;
+
+  *)
+    echo "Unknown command: $CMD"
+    echo "Run: ./bin/mirrorwall help"
+    exit 1
+    ;;
+esac

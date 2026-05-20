@@ -13,6 +13,8 @@ required_files=(
   detections/rules.yaml
   scripts/audit-exposure.sh
   scripts/collect-snapshot.sh
+  scripts/lockdown-note.sh
+  bin/mirrorwall
 )
 
 for file in "${required_files[@]}"; do

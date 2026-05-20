@@ -12,3 +12,17 @@ Mirrorwall is designed to:
 - support safe containment and recovery
 
 Mirrorwall does not retaliate, deanonymize people, hack back, or deploy harmful payloads.
+
+## CLI
+
+Run from the repo root:
+
+```bash
+./bin/mirrorwall status
+./bin/mirrorwall audit
+./bin/mirrorwall incident new
+./bin/mirrorwall lockdown
+./bin/mirrorwall validate
+```
+
+The CLI is intentionally local-first in v0.2. It reads inventory files, runs audit scripts, creates incident snapshots, and avoids automated destructive actions.
