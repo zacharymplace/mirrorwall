@@ -22,6 +22,7 @@ required_files=(
   scripts/risk-top.sh
   scripts/review-log.sh
   scripts/review-open.sh
+  scripts/review-clear.sh
   scripts/collect-snapshot.sh
   scripts/lockdown-note.sh
   bin/mirrorwall

@@ -150,6 +150,10 @@ case "$CMD" in
     ./scripts/review-open.sh
     ;;
 
+  review:clear)
+    ./scripts/review-clear.sh
+    ;;
+
   incident)
     SUBCMD="${2:-new}"
     if [ "$SUBCMD" != "new" ]; then
@@ -185,6 +189,7 @@ Mirrorwall commands:
   mirrorwall risk:top
   mirrorwall review:log
   mirrorwall review:open
+  mirrorwall review:clear
   mirrorwall incident new [INCIDENT_ID]
   mirrorwall lockdown
   mirrorwall validate
