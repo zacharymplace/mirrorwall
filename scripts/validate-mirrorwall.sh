@@ -7,8 +7,10 @@ required_files=(
   README.md
   docs/mission.md
   docs/ethical-boundaries.md
+  docs/allowed-listeners.md
   inventory/assets.yaml
   inventory/services.yaml
+  inventory/allowed-listeners.yaml
   deception/canary-map.yaml
   detections/rules.yaml
   scripts/audit-exposure.sh

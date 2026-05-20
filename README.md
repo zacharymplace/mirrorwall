@@ -40,3 +40,13 @@ Run from the repo root:
 ```
 
 The CLI is intentionally local-first in v0.2. It reads inventory files, runs audit scripts, creates incident snapshots, and avoids automated destructive actions.
+
+## Allowlisted Exposure
+
+Reviewed listeners can be recorded in:
+
+```bash
+inventory/allowed-listeners.yaml
+```
+
+Mirrorwall distinguishes allowed exposure from unreviewed exposure. Allowed listeners are still visible, but risk scoring focuses on unreviewed findings.

@@ -1,0 +1,10 @@
+allowed_listeners:
+  - id: macos-rapportd-continuity
+    process: rapportd
+    port: 60009
+    bind: wildcard
+    risk_override: REVIEW
+    reason: "macOS continuity/nearby-device listener. Review periodically."
+    expires: "2026-08-20"
+
+  # Add reviewed services here after confirming ownership.
