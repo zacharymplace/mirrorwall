@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "== Mirrorwall validation =="
+
+required_files=(
+  README.md
+  docs/mission.md
+  docs/ethical-boundaries.md
+  inventory/assets.yaml
+  inventory/services.yaml
+  deception/canary-map.yaml
+  detections/rules.yaml
+  scripts/audit-exposure.sh
+  scripts/collect-snapshot.sh
+)
+
+for file in "${required_files[@]}"; do
+  if [ ! -f "$file" ]; then
+    echo "Missing: $file"
+    exit 1
+  fi
+done
+
+echo "All required files present."

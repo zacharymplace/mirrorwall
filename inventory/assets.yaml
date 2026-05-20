@@ -1,0 +1,19 @@
+assets:
+  - id: sentra-core
+    type: host
+    zone: services
+    criticality: high
+    owner: z$
+    access:
+      ssh: tailscale_only
+    logs:
+      - auth
+      - syslog
+      - docker
+      - ufw
+    canaries:
+      - fake-prod-env
+      - fake-ssh-key
+    containment:
+      action: isolate_host
+      method: ufw_lockdown

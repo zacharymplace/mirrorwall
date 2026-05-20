@@ -1,0 +1,25 @@
+ports:
+  - port: 22
+    service: ssh
+    expected_exposure: tailscale_only
+    risk: high
+
+  - port: 3000
+    service: grafana_or_nextjs
+    expected_exposure: tailscale_only
+    risk: medium
+
+  - port: 5678
+    service: n8n
+    expected_exposure: restricted
+    risk: high
+
+  - port: 9090
+    service: prometheus
+    expected_exposure: tailscale_only
+    risk: medium
+
+  - port: 9443
+    service: portainer
+    expected_exposure: tailscale_only
+    risk: high

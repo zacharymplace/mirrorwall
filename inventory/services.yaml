@@ -1,0 +1,32 @@
+services:
+  - id: grafana
+    host: sentra-core
+    port: 3000
+    exposure: tailscale_only
+    auth: required
+    criticality: medium
+    mirror_asset: fake-grafana
+
+  - id: prometheus
+    host: sentra-core
+    port: 9090
+    exposure: tailscale_only
+    auth: restricted
+    criticality: medium
+    mirror_asset: fake-prometheus
+
+  - id: portainer
+    host: sentra-core
+    port: 9443
+    exposure: tailscale_only
+    auth: required
+    criticality: high
+    mirror_asset: fake-portainer
+
+  - id: n8n
+    host: sentra-core
+    port: 5678
+    exposure: restricted
+    auth: required
+    criticality: high
+    mirror_asset: fake-n8n

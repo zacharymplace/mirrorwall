@@ -1,0 +1,28 @@
+rules:
+  - id: canary-token-fired
+    event_type: canary_triggered
+    severity: critical
+    actions:
+      - collect_snapshot
+      - rotate_adjacent_secrets
+      - mark_source_hostile
+      - lock_admin_services
+      - create_incident
+
+  - id: unknown-ssh-login
+    event_type: ssh_success_unknown_device
+    severity: high
+    actions:
+      - collect_auth_logs
+      - inspect_authorized_keys
+      - disable_password_auth
+      - create_incident
+
+  - id: suspicious-container
+    event_type: container_anomaly
+    severity: high
+    actions:
+      - collect_docker_logs
+      - inspect_container
+      - restrict_network
+      - rebuild_from_clean_image

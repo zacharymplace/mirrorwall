@@ -1,0 +1,24 @@
+canaries:
+  - id: fake-prod-env
+    type: honey_file
+    location: deception/honey-files/prod_backup_access.env
+    nearby_real_assets:
+      - local_repos
+      - docker_envs
+    severity_on_trigger: critical
+
+  - id: fake-ssh-key
+    type: honey_file
+    location: deception/honey-files/id_rsa_prod_backup
+    nearby_real_assets:
+      - ssh
+      - sentra-core
+    severity_on_trigger: critical
+
+  - id: fake-admin-doc
+    type: honey_doc
+    location: deception/fake-docs/prod-recovery-plan.md
+    nearby_real_assets:
+      - admin_docs
+      - service_configs
+    severity_on_trigger: high
