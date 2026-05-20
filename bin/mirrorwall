@@ -17,18 +17,49 @@ recent_incidents_count() {
   find incidents -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' '
 }
 
-status_json() {
-  cat <<JSON
-{
-  "mode": "${MIRRORWALL_MODE:-quiet}",
-  "assets_tracked": $(count_yaml_ids inventory/assets.yaml),
-  "services_tracked": $(count_yaml_ids inventory/services.yaml),
-  "canaries_mapped": $(count_yaml_ids deception/canary-map.yaml),
-  "detection_rules": $(count_yaml_ids detections/rules.yaml),
-  "recent_incidents": $(recent_incidents_count),
-  "next_recommended_action": "run ./bin/mirrorwall audit"
+exposure_summary_json() {
+  if [ -x ./scripts/classify-exposure-json.sh ]; then
+    ./scripts/classify-exposure-json.sh | python3 -c '
+import json
+import sys
+
+try:
+    data = json.load(sys.stdin)
+    summary = data.get("summary", {})
+except Exception:
+    summary = {}
+
+print(json.dumps({
+    "high": int(summary.get("high", 0)),
+    "review": int(summary.get("review", 0)),
+    "low": int(summary.get("low", 0)),
+    "total": int(summary.get("total", 0))
+}))
+'
+  else
+    printf '{"high":0,"review":0,"low":0,"total":0}\n'
+  fi
 }
-JSON
+
+status_json() {
+  exposure_summary="$(exposure_summary_json)"
+
+  python3 - <<PY
+import json
+
+payload = {
+    "mode": "${MIRRORWALL_MODE:-quiet}",
+    "assets_tracked": int("$(count_yaml_ids inventory/assets.yaml)"),
+    "services_tracked": int("$(count_yaml_ids inventory/services.yaml)"),
+    "canaries_mapped": int("$(count_yaml_ids deception/canary-map.yaml)"),
+    "detection_rules": int("$(count_yaml_ids detections/rules.yaml)"),
+    "recent_incidents": int("$(recent_incidents_count)"),
+    "exposure_summary": json.loads("""$exposure_summary"""),
+    "next_recommended_action": "review high/review exposure findings with ./bin/mirrorwall exposure:classify"
+}
+
+print(json.dumps(payload, indent=2))
+PY
 }
 
 status_text() {
@@ -40,8 +71,15 @@ status_text() {
   echo "Canaries mapped: $(count_yaml_ids deception/canary-map.yaml)"
   echo "Detection rules: $(count_yaml_ids detections/rules.yaml)"
   echo "Recent incidents: $(recent_incidents_count)"
+
+  exposure_summary="$(exposure_summary_json)"
+  high="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("high", 0))' <<< "$exposure_summary")"
+  review="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("review", 0))' <<< "$exposure_summary")"
+  total="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("total", 0))' <<< "$exposure_summary")"
+
+  echo "Exposure findings: high=$high review=$review total=$total"
   echo
-  echo "Next recommended action: run ./bin/mirrorwall audit"
+  echo "Next recommended action: review high/review exposure findings with ./bin/mirrorwall exposure:classify"
 }
 
 case "$CMD" in
