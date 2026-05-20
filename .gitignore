@@ -5,3 +5,9 @@ incidents/*
 .env
 .env.*
 !.env.example
+
+# Generated Mirrorwall operational review logs
+incidents/review-log.md
+incidents/archive/
+!incidents/.gitkeep
+!incidents/archive/.gitkeep
