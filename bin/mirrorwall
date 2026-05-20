@@ -130,6 +130,10 @@ case "$CMD" in
     ./scripts/listener-owner.sh "${2:-}"
     ;;
 
+  allowlist:expired)
+    ./scripts/allowlist-expired.sh
+    ;;
+
   risk)
     ./scripts/risk-score.sh
     ;;
@@ -196,6 +200,7 @@ Mirrorwall commands:
   mirrorwall exposure:classify
   mirrorwall exposure:json
   mirrorwall listener:owner <port>
+  mirrorwall allowlist:expired
   mirrorwall risk
   mirrorwall risk:explain
   mirrorwall risk:summary

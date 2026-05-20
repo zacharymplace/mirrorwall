@@ -19,6 +19,7 @@ required_files=(
   scripts/classify-exposure.sh
   scripts/classify-exposure-json.sh
   scripts/listener-owner.sh
+  scripts/allowlist-expired.sh
   scripts/risk-score.sh
   scripts/risk-explain.sh
   scripts/risk-summary.sh

@@ -26,6 +26,7 @@ Run from the repo root:
 ./bin/mirrorwall exposure:classify
 ./bin/mirrorwall exposure:json
 ./bin/mirrorwall listener:owner <port>
+./bin/mirrorwall allowlist:expired
 ./bin/mirrorwall risk
 ./bin/mirrorwall risk:explain
 ./bin/mirrorwall risk:summary
