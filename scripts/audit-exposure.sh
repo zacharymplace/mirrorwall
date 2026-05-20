@@ -18,6 +18,9 @@ else
 fi
 
 echo
+./scripts/classify-exposure.sh
+
+echo
 echo "== UFW status =="
 if command -v ufw >/dev/null 2>&1; then
   sudo ufw status verbose || true
