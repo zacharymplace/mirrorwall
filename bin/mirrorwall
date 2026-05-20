@@ -2,19 +2,55 @@
 set -euo pipefail
 
 CMD="${1:-status}"
+ARG="${2:-}"
+
+count_yaml_ids() {
+  local file="$1"
+  if [ -f "$file" ]; then
+    grep -c '  - id:' "$file" 2>/dev/null || echo 0
+  else
+    echo 0
+  fi
+}
+
+recent_incidents_count() {
+  find incidents -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' '
+}
+
+status_json() {
+  cat <<JSON
+{
+  "mode": "${MIRRORWALL_MODE:-quiet}",
+  "assets_tracked": $(count_yaml_ids inventory/assets.yaml),
+  "services_tracked": $(count_yaml_ids inventory/services.yaml),
+  "canaries_mapped": $(count_yaml_ids deception/canary-map.yaml),
+  "detection_rules": $(count_yaml_ids detections/rules.yaml),
+  "recent_incidents": $(recent_incidents_count),
+  "next_recommended_action": "run ./bin/mirrorwall audit"
+}
+JSON
+}
+
+status_text() {
+  echo "Mirrorwall Status"
+  echo
+  echo "Mode: ${MIRRORWALL_MODE:-quiet}"
+  echo "Assets tracked: $(count_yaml_ids inventory/assets.yaml)"
+  echo "Services tracked: $(count_yaml_ids inventory/services.yaml)"
+  echo "Canaries mapped: $(count_yaml_ids deception/canary-map.yaml)"
+  echo "Detection rules: $(count_yaml_ids detections/rules.yaml)"
+  echo "Recent incidents: $(recent_incidents_count)"
+  echo
+  echo "Next recommended action: run ./bin/mirrorwall audit"
+}
 
 case "$CMD" in
   status)
-    echo "Mirrorwall Status"
-    echo
-    echo "Mode: ${MIRRORWALL_MODE:-quiet}"
-    echo "Assets tracked: $(grep -c '  - id:' inventory/assets.yaml 2>/dev/null || echo 0)"
-    echo "Services tracked: $(grep -c '  - id:' inventory/services.yaml 2>/dev/null || echo 0)"
-    echo "Canaries mapped: $(grep -c '  - id:' deception/canary-map.yaml 2>/dev/null || echo 0)"
-    echo "Detection rules: $(grep -c '  - id:' detections/rules.yaml 2>/dev/null || echo 0)"
-    echo "Recent incidents: $(find incidents -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')"
-    echo
-    echo "Next recommended action: run ./bin/mirrorwall audit"
+    if [ "$ARG" = "--json" ]; then
+      status_json
+    else
+      status_text
+    fi
     ;;
 
   audit)
@@ -48,6 +84,7 @@ case "$CMD" in
 Mirrorwall commands:
 
   mirrorwall status
+  mirrorwall status --json
   mirrorwall audit
   mirrorwall audit:files
   mirrorwall incident new [INCIDENT_ID]

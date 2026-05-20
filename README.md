@@ -19,6 +19,7 @@ Run from the repo root:
 
 ```bash
 ./bin/mirrorwall status
+./bin/mirrorwall status --json
 ./bin/mirrorwall audit
 ./bin/mirrorwall audit:files
 ./bin/mirrorwall incident new
