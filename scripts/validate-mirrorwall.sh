@@ -18,6 +18,7 @@ required_files=(
   scripts/audit-all.sh
   scripts/classify-exposure.sh
   scripts/classify-exposure-json.sh
+  scripts/listener-owner.sh
   scripts/risk-score.sh
   scripts/risk-explain.sh
   scripts/risk-summary.sh

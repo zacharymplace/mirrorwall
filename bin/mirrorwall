@@ -126,6 +126,10 @@ case "$CMD" in
     ./scripts/classify-exposure-json.sh
     ;;
 
+  listener:owner)
+    ./scripts/listener-owner.sh "${2:-}"
+    ;;
+
   risk)
     ./scripts/risk-score.sh
     ;;
@@ -191,6 +195,7 @@ Mirrorwall commands:
   mirrorwall audit:all
   mirrorwall exposure:classify
   mirrorwall exposure:json
+  mirrorwall listener:owner <port>
   mirrorwall risk
   mirrorwall risk:explain
   mirrorwall risk:summary

@@ -25,6 +25,7 @@ Run from the repo root:
 ./bin/mirrorwall audit:all
 ./bin/mirrorwall exposure:classify
 ./bin/mirrorwall exposure:json
+./bin/mirrorwall listener:owner <port>
 ./bin/mirrorwall risk
 ./bin/mirrorwall risk:explain
 ./bin/mirrorwall risk:summary
