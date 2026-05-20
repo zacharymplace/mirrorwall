@@ -20,6 +20,7 @@ Run from the repo root:
 ```bash
 ./bin/mirrorwall status
 ./bin/mirrorwall audit
+./bin/mirrorwall audit:files
 ./bin/mirrorwall incident new
 ./bin/mirrorwall lockdown
 ./bin/mirrorwall validate

@@ -12,6 +12,7 @@ required_files=(
   deception/canary-map.yaml
   detections/rules.yaml
   scripts/audit-exposure.sh
+  scripts/audit-honey-files.sh
   scripts/collect-snapshot.sh
   scripts/lockdown-note.sh
   bin/mirrorwall
