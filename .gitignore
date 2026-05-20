@@ -11,3 +11,6 @@ incidents/archive/*
 
 # Generated Mirrorwall operational review logs
 incidents/review-log.md
+
+# Local armed canary overlays
+.mirrorwall.local/

@@ -1,104 +1,119 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if command -v lsof >/dev/null 2>&1; then
-  lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | python3 -c '
-import json
-import re
-import sys
+python3 - <<'PY'
+import json, re, subprocess
+from pathlib import Path
 
-rows = []
-for i, line in enumerate(sys.stdin):
-    line = line.rstrip("\n")
-    if i == 0 or not line.strip():
-        continue
+SENSITIVE_PORTS = {22, 5000, 5678, 7000, 9090, 9443}
+ALLOWLIST_PATH = Path("inventory/allowed-listeners.yaml")
 
+def load_allowlist():
+    items = []
+    current = None
+    if not ALLOWLIST_PATH.exists():
+        return items
+    for raw in ALLOWLIST_PATH.read_text().splitlines():
+        s = raw.strip()
+        if not s or s.startswith("#"):
+            continue
+        if s.startswith("- id:"):
+            if current:
+                items.append(current)
+            current = {"id": s.split(":", 1)[1].strip().strip('"')}
+        elif current and ":" in s:
+            k, v = s.split(":", 1)
+            current[k.strip()] = v.strip().strip('"')
+    if current:
+        items.append(current)
+    return items
+
+def get_lines():
+    try:
+        out = subprocess.check_output(["lsof", "-nP", "-iTCP", "-sTCP:LISTEN"], stderr=subprocess.DEVNULL, text=True)
+        return out.splitlines()[1:]
+    except Exception:
+        try:
+            out = subprocess.check_output(["ss", "-tulpen"], stderr=subprocess.DEVNULL, text=True)
+            return out.splitlines()[1:]
+        except Exception:
+            return []
+
+def parse(raw):
+    parts = raw.split()
+    process = parts[0] if parts else "unknown"
+    pid = parts[1] if len(parts) > 1 else "unknown"
+    m = re.search(r":(\d+)\s+\(LISTEN\)", raw) or re.search(r":(\d+)\b", raw)
+    port = int(m.group(1)) if m else None
+    loopback = "127.0.0.1:" in raw or "[::1]:" in raw or "localhost:" in raw
+    wildcard = "TCP *:" in raw or "TCP [::]:" in raw or "0.0.0.0:" in raw or "*:" in raw
+    bind = "loopback" if loopback else "wildcard" if wildcard else "specific"
+    return {"process": process, "pid": pid, "port": port, "bind": bind, "raw": raw}
+
+def base(listener):
     risk = "LOW"
     reason = "local or expected listener"
-
-    if "TCP *:" in line or "TCP [::]:" in line or "0.0.0.0:" in line:
+    if listener["bind"] == "wildcard":
         risk = "REVIEW"
         reason = "wildcard listener"
-
-    if re.search(r":(22|5000|5678|7000|9090|9443)\s", line) or re.search(r"\*:(22|5000|5678|7000|9090|9443)\s", line):
-        if risk == "REVIEW":
-            risk = "HIGH"
-            reason = "sensitive wildcard listener"
-        else:
-            risk = "REVIEW"
-            reason = "sensitive service port"
-
-    if "127.0.0.1:" in line:
+    if listener["port"] in SENSITIVE_PORTS:
+        risk = "HIGH" if listener["bind"] == "wildcard" else "REVIEW"
+        reason = "sensitive wildcard listener" if listener["bind"] == "wildcard" else "sensitive service port"
+    if listener["bind"] == "loopback":
         risk = "LOW"
         reason = "loopback-only listener"
+    return risk, reason
 
-    rows.append({
+def match(listener, allowlist):
+    for item in allowlist:
+        process_ok = item.get("process") in {listener["process"], "*"}
+        try:
+            port_ok = int(item.get("port", -1)) == listener["port"]
+        except ValueError:
+            port_ok = False
+        bind_ok = item.get("bind", listener["bind"]) in {listener["bind"], "*"}
+        if process_ok and port_ok and bind_ok:
+            return item
+    return None
+
+allowlist = load_allowlist()
+findings = []
+
+for raw in get_lines():
+    if not raw.strip():
+        continue
+    listener = parse(raw)
+    risk, reason = base(listener)
+    allowed = False
+    allowlist_id = None
+    item = match(listener, allowlist)
+    if item:
+        allowed = True
+        allowlist_id = item.get("id")
+        risk = item.get("risk_override", risk)
+        reason = "allowlisted: " + item.get("reason", "reviewed listener")
+
+    findings.append({
         "risk": risk,
         "reason": reason,
-        "raw": line
+        "allowed": allowed,
+        "allowlist_id": allowlist_id,
+        "process": listener["process"],
+        "pid": listener["pid"],
+        "port": listener["port"],
+        "bind": listener["bind"],
+        "raw": listener["raw"],
     })
 
 summary = {
-    "high": sum(1 for r in rows if r["risk"] == "HIGH"),
-    "review": sum(1 for r in rows if r["risk"] == "REVIEW"),
-    "low": sum(1 for r in rows if r["risk"] == "LOW"),
-    "total": len(rows)
+    "high": sum(1 for x in findings if x["risk"] == "HIGH"),
+    "review": sum(1 for x in findings if x["risk"] == "REVIEW"),
+    "low": sum(1 for x in findings if x["risk"] == "LOW"),
+    "allowed": sum(1 for x in findings if x["allowed"]),
+    "unreviewed_high": sum(1 for x in findings if x["risk"] == "HIGH" and not x["allowed"]),
+    "unreviewed_review": sum(1 for x in findings if x["risk"] == "REVIEW" and not x["allowed"]),
+    "total": len(findings),
 }
 
-print(json.dumps({
-    "summary": summary,
-    "findings": rows
-}, indent=2))
-'
-elif command -v ss >/dev/null 2>&1; then
-  ss -tulpen 2>/dev/null | python3 -c '
-import json
-import re
-import sys
-
-rows = []
-for i, line in enumerate(sys.stdin):
-    line = line.rstrip("\n")
-    if i == 0 or not line.strip():
-        continue
-
-    risk = "LOW"
-    reason = "local or expected listener"
-
-    if "*:" in line or "[::]:" in line or "0.0.0.0:" in line:
-        risk = "REVIEW"
-        reason = "wildcard listener"
-
-    if re.search(r":(22|5000|5678|7000|9090|9443)\b", line):
-        if risk == "REVIEW":
-            risk = "HIGH"
-            reason = "sensitive wildcard listener"
-        else:
-            risk = "REVIEW"
-            reason = "sensitive service port"
-
-    if "127.0.0.1:" in line:
-        risk = "LOW"
-        reason = "loopback-only listener"
-
-    rows.append({
-        "risk": risk,
-        "reason": reason,
-        "raw": line
-    })
-
-summary = {
-    "high": sum(1 for r in rows if r["risk"] == "HIGH"),
-    "review": sum(1 for r in rows if r["risk"] == "REVIEW"),
-    "low": sum(1 for r in rows if r["risk"] == "LOW"),
-    "total": len(rows)
-}
-
-print(json.dumps({
-    "summary": summary,
-    "findings": rows
-}, indent=2))
-'
-else
-  printf '{"summary":{"high":0,"review":0,"low":0,"total":0},"findings":[],"note":"No lsof or ss found."}\n'
-fi
+print(json.dumps({"summary": summary, "findings": findings}, indent=2))
+PY

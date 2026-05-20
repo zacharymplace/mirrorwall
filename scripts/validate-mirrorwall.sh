@@ -7,15 +7,21 @@ required_files=(
   README.md
   docs/mission.md
   docs/ethical-boundaries.md
+  docs/allowed-listeners.md
   inventory/assets.yaml
   inventory/services.yaml
+  inventory/allowed-listeners.yaml
   deception/canary-map.yaml
   detections/rules.yaml
   scripts/audit-exposure.sh
   scripts/audit-honey-files.sh
+  scripts/canary-status.sh
+  scripts/canary-template.sh
   scripts/audit-all.sh
   scripts/classify-exposure.sh
   scripts/classify-exposure-json.sh
+  scripts/listener-owner.sh
+  scripts/allowlist-expired.sh
   scripts/risk-score.sh
   scripts/risk-explain.sh
   scripts/risk-summary.sh

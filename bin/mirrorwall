@@ -114,6 +114,14 @@ case "$CMD" in
     ./scripts/audit-honey-files.sh
     ;;
 
+  canary:status)
+    ./scripts/canary-status.sh
+    ;;
+
+  canary:template)
+    ./scripts/canary-template.sh
+    ;;
+
   audit:all)
     ./scripts/audit-all.sh
     ;;
@@ -124,6 +132,14 @@ case "$CMD" in
 
   exposure:json)
     ./scripts/classify-exposure-json.sh
+    ;;
+
+  listener:owner)
+    ./scripts/listener-owner.sh "${2:-}"
+    ;;
+
+  allowlist:expired)
+    ./scripts/allowlist-expired.sh
     ;;
 
   risk)
@@ -188,9 +204,13 @@ Mirrorwall commands:
   mirrorwall status --json
   mirrorwall audit
   mirrorwall audit:files
+  mirrorwall canary:status
+  mirrorwall canary:template
   mirrorwall audit:all
   mirrorwall exposure:classify
   mirrorwall exposure:json
+  mirrorwall listener:owner <port>
+  mirrorwall allowlist:expired
   mirrorwall risk
   mirrorwall risk:explain
   mirrorwall risk:summary

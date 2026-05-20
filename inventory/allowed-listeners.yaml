@@ -1,0 +1,26 @@
+allowed_listeners:
+  - id: macos-rapportd-continuity
+    process: rapportd
+    port: 60009
+    bind: wildcard
+    risk_override: REVIEW
+    reason: "macOS continuity/nearby-device listener. Review periodically."
+    expires: "2026-08-20"
+
+  # Add reviewed services here after confirming ownership.
+
+  - id: macos-controlcenter-5000
+    process: ControlCe
+    port: 5000
+    bind: wildcard
+    risk_override: REVIEW
+    reason: "Reviewed macOS Control Center listener from /System/Library/CoreServices/ControlCenter.app."
+    expires: "2026-06-20"
+
+  - id: macos-controlcenter-7000
+    process: ControlCe
+    port: 7000
+    bind: wildcard
+    risk_override: REVIEW
+    reason: "Reviewed macOS Control Center listener from /System/Library/CoreServices/ControlCenter.app."
+    expires: "2026-06-20"

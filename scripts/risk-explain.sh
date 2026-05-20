@@ -53,6 +53,8 @@ groups = {}
 for finding in findings:
     if finding.get("risk") not in {"HIGH", "REVIEW"}:
         continue
+    if finding.get("allowed"):
+        continue
     key = listener_key(finding.get("raw", ""))
     groups.setdefault(key, []).append(finding)
 

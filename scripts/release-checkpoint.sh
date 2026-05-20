@@ -23,6 +23,16 @@ echo "== 4. Risk explain JSON parse =="
 echo "Risk explanation JSON is valid."
 
 echo
+echo "== 4b. Allowlist expiry JSON parse =="
+./bin/mirrorwall allowlist:expired | python3 -m json.tool >/dev/null
+echo "Allowlist expiry JSON is valid."
+
+echo
+echo "== 4c. Canary status JSON parse =="
+./bin/mirrorwall canary:status | python3 -m json.tool >/dev/null
+echo "Canary status JSON is valid."
+
+echo
 echo "== 5. Risk summary =="
 ./bin/mirrorwall risk:summary
 
