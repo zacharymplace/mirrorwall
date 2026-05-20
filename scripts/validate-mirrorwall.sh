@@ -18,6 +18,7 @@ required_files=(
   scripts/classify-exposure-json.sh
   scripts/risk-score.sh
   scripts/risk-explain.sh
+  scripts/risk-summary.sh
   scripts/collect-snapshot.sh
   scripts/lockdown-note.sh
   bin/mirrorwall
