@@ -41,8 +41,17 @@ print(json.dumps({
   fi
 }
 
+risk_json() {
+  if [ -x ./scripts/risk-score.sh ]; then
+    ./scripts/risk-score.sh
+  else
+    printf '{"score":0,"level":"unknown","drivers":{}}\n'
+  fi
+}
+
 status_json() {
   exposure_summary="$(exposure_summary_json)"
+  risk_payload="$(risk_json)"
 
   python3 - <<PY
 import json
@@ -55,6 +64,7 @@ payload = {
     "detection_rules": int("$(count_yaml_ids detections/rules.yaml)"),
     "recent_incidents": int("$(recent_incidents_count)"),
     "exposure_summary": json.loads("""$exposure_summary"""),
+    "risk": json.loads("""$risk_payload"""),
     "next_recommended_action": "review high/review exposure findings with ./bin/mirrorwall exposure:classify"
 }
 
@@ -78,6 +88,11 @@ status_text() {
   total="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("total", 0))' <<< "$exposure_summary")"
 
   echo "Exposure findings: high=$high review=$review total=$total"
+
+  risk_payload="$(risk_json)"
+  risk_score="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("score", 0))' <<< "$risk_payload")"
+  risk_level="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("level", "unknown"))' <<< "$risk_payload")"
+  echo "Risk score: $risk_score ($risk_level)"
   echo
   echo "Next recommended action: review high/review exposure findings with ./bin/mirrorwall exposure:classify"
 }
@@ -111,6 +126,10 @@ case "$CMD" in
     ./scripts/classify-exposure-json.sh
     ;;
 
+  risk)
+    ./scripts/risk-score.sh
+    ;;
+
   incident)
     SUBCMD="${2:-new}"
     if [ "$SUBCMD" != "new" ]; then
@@ -140,6 +159,7 @@ Mirrorwall commands:
   mirrorwall audit:all
   mirrorwall exposure:classify
   mirrorwall exposure:json
+  mirrorwall risk
   mirrorwall incident new [INCIDENT_ID]
   mirrorwall lockdown
   mirrorwall validate
