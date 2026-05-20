@@ -14,14 +14,31 @@ if [ ! -f "$log_file" ]; then
 fi
 
 echo "== Latest entry =="
-awk '
-  /^## / {
-    if (seen) {
-      exit
-    }
-    seen = 1
-  }
-  seen {
-    print
-  }
-' < <(tac "$log_file" 2>/dev/null || tail -r "$log_file") | tac 2>/dev/null || tail -n 20 "$log_file"
+
+python3 - "$log_file" <<'PY'
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+text = path.read_text()
+lines = text.splitlines()
+
+starts = [
+    i for i, line in enumerate(lines)
+    if line.startswith("## ") and not line.startswith("### ")
+]
+
+if not starts:
+    print("No review entries found yet.")
+    raise SystemExit(0)
+
+start = starts[-1]
+end = len(lines)
+
+for i in range(start + 1, len(lines)):
+    if lines[i].startswith("## ") and not lines[i].startswith("### "):
+        end = i
+        break
+
+print("\n".join(lines[start:end]).strip())
+PY
