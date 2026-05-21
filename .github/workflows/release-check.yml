@@ -28,6 +28,9 @@ jobs:
       - name: Run risk gate
         run: ./bin/mirrorwall risk:gate 25
 
+      - name: Run baseline health gate
+        run: ./bin/mirrorwall baseline:health-gate
+
       - name: Write baseline JSON artifact
         run: |
           mkdir -p ci-artifacts
