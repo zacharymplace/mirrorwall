@@ -170,6 +170,10 @@ case "$CMD" in
     ./scripts/risk-top.sh
     ;;
 
+  risk:gate)
+    ./scripts/risk-gate.sh "${2:-25}"
+    ;;
+
   review:log)
     ./scripts/review-log.sh
     ;;
@@ -266,6 +270,7 @@ Mirrorwall commands:
   mirrorwall risk:explain
   mirrorwall risk:summary
   mirrorwall risk:top
+  mirrorwall risk:gate [MAX_SCORE]
   mirrorwall review:log
   mirrorwall review:open
   mirrorwall review:clear
