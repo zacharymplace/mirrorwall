@@ -25,6 +25,9 @@ jobs:
       - name: Run release checkpoint
         run: ./bin/mirrorwall release:checkpoint
 
+      - name: Run doctor
+        run: ./bin/mirrorwall doctor
+
       - name: Run risk gate
         run: ./bin/mirrorwall risk:gate 25
 
