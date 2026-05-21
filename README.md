@@ -44,6 +44,7 @@ Run from the repo root:
 ./bin/mirrorwall validate
 ./bin/mirrorwall release:checkpoint
 ./bin/mirrorwall release:ready
+./bin/mirrorwall release:summary
 ./bin/mirrorwall baseline:local
 ./bin/mirrorwall baseline:save
 ./bin/mirrorwall baseline:latest
