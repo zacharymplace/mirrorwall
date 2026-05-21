@@ -224,6 +224,10 @@ case "$CMD" in
     ./scripts/release-summary.sh
     ;;
 
+  ci:artifacts:check)
+    ./scripts/ci-artifacts-check.sh "${2:-}"
+    ;;
+
   baseline:local)
     ./scripts/local-baseline-report.sh
     ;;
@@ -294,6 +298,7 @@ Mirrorwall commands:
   mirrorwall release:checkpoint
   mirrorwall release:ready
   mirrorwall release:summary
+  mirrorwall ci:artifacts:check [RUN_ID]
   mirrorwall baseline:local
   mirrorwall baseline:save
   mirrorwall baseline:latest
