@@ -37,6 +37,7 @@ Run from the repo root:
 ./bin/mirrorwall risk:summary
 ./bin/mirrorwall risk:top
 ./bin/mirrorwall risk:gate [MAX_SCORE]
+./bin/mirrorwall risk:gate-json [MAX_SCORE]
 ./bin/mirrorwall review:log
 ./bin/mirrorwall review:open
 ./bin/mirrorwall review:clear
