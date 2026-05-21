@@ -256,6 +256,10 @@ case "$CMD" in
     ./scripts/baseline-health.sh
     ;;
 
+  baseline:health-json)
+    ./scripts/baseline-health-json.sh
+    ;;
+
   help|-h|--help)
     cat <<'HELP'
 Mirrorwall commands:
@@ -298,6 +302,7 @@ Mirrorwall commands:
   mirrorwall baseline:diff
   mirrorwall baseline:diff-json
   mirrorwall baseline:health
+  mirrorwall baseline:health-json
 HELP
     ;;
 
