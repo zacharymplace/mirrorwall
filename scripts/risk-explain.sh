@@ -86,20 +86,22 @@ for key, group in groups.items():
             "recommended_action": "Identify the owning app and decide whether LAN-wide exposure is expected."
         })
 
-if int(drivers.get("canary_placeholders", 0)) > 0:
+unarmed_canaries = int(drivers.get("unarmed_canaries", drivers.get("canary_placeholders", 0)))
+
+if unarmed_canaries > 0:
     items.append({
         "priority": 3,
-        "category": "canary_placeholders",
-        "title": "Replace placeholder canary values",
-        "reason": f"{drivers.get('canary_placeholders')} honey file(s) still contain placeholder values.",
-        "group_key": "canary_placeholders",
+        "category": "unarmed_canaries",
+        "title": "Arm local canary overlays",
+        "reason": f"{unarmed_canaries} canary file(s) are not armed yet.",
+        "group_key": "unarmed_canaries",
         "evidence": {
-            "primary": "deception/honey-files/",
+            "primary": ".mirrorwall.local/",
             "listener_count": 0,
             "address_families": [],
             "raw_entries": []
         },
-        "recommended_action": "Replace placeholders with real canary tokens before treating the deception layer as armed."
+        "recommended_action": "Paste real canary token values into the local ignored overlays, then run ./bin/mirrorwall canary:status."
     })
 
 if int(drivers.get("recent_incidents", 0)) > 0:

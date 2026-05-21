@@ -24,6 +24,7 @@ Run from the repo root:
 ./bin/mirrorwall audit:files
 ./bin/mirrorwall canary:status
 ./bin/mirrorwall canary:template
+./bin/mirrorwall canary:overlay:init
 ./bin/mirrorwall audit:all
 ./bin/mirrorwall exposure:classify
 ./bin/mirrorwall exposure:json
