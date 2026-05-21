@@ -216,6 +216,10 @@ case "$CMD" in
     ./scripts/local-baseline-report.sh
     ;;
 
+  baseline:save)
+    ./scripts/baseline-save.sh
+    ;;
+
   help|-h|--help)
     cat <<'HELP'
 Mirrorwall commands:
@@ -248,6 +252,7 @@ Mirrorwall commands:
   mirrorwall release:checkpoint
   mirrorwall release:ready
   mirrorwall baseline:local
+  mirrorwall baseline:save
 HELP
     ;;
 

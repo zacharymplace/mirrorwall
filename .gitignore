@@ -14,3 +14,6 @@ incidents/review-log.md
 
 # Local armed canary overlays
 .mirrorwall.local/
+
+# Generated baseline reports
+baselines/
