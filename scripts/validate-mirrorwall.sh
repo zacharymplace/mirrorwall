@@ -40,6 +40,7 @@ required_files=(
   scripts/ci-artifacts-check.sh
   scripts/doctor.sh
   scripts/doctor-json.sh
+  scripts/ci-arm-local-canaries.sh
   scripts/local-baseline-report.sh
   scripts/baseline-save.sh
   scripts/baseline-latest.sh
