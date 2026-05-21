@@ -23,3 +23,9 @@ Example:
 ```
 
 Wildcard port allowlists should have short expirations and clear reasons.
+
+## Local Canary Overlays
+
+Use `./bin/mirrorwall canary:overlay:init` to create ignored local files under `.mirrorwall.local/`.
+
+These files can contain real canary token values without committing them to Git.
