@@ -1,0 +1,26 @@
+name: Mirrorwall Release Check
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+jobs:
+  release-check:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate Mirrorwall
+        run: ./bin/mirrorwall validate
+
+      - name: Run release checkpoint
+        run: ./bin/mirrorwall release:checkpoint
+
+      - name: Run risk gate
+        run: ./bin/mirrorwall risk:gate 25
