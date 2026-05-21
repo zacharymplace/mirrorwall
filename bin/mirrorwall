@@ -130,6 +130,10 @@ case "$CMD" in
     ./scripts/canary-overlay-check.sh
     ;;
 
+  canary:arm:guide)
+    ./scripts/canary-arm-guide.sh
+    ;;
+
   audit:all)
     ./scripts/audit-all.sh
     ;;
@@ -220,6 +224,7 @@ Mirrorwall commands:
   mirrorwall canary:template
   mirrorwall canary:overlay:init
   mirrorwall canary:overlay:check
+  mirrorwall canary:arm:guide
   mirrorwall audit:all
   mirrorwall exposure:classify
   mirrorwall exposure:json
