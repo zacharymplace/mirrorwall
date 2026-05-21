@@ -55,6 +55,7 @@ Run from the repo root:
 ./bin/mirrorwall baseline:diff
 ./bin/mirrorwall baseline:diff-json
 ./bin/mirrorwall baseline:health
+./bin/mirrorwall baseline:health-json
 ```
 
 The CLI is intentionally local-first in v0.2. It reads inventory files, runs audit scripts, creates incident snapshots, and avoids automated destructive actions.
