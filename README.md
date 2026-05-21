@@ -73,3 +73,7 @@ inventory/allowed-listeners.yaml
 ```
 
 Mirrorwall distinguishes allowed exposure from unreviewed exposure. Allowed listeners are still visible, but risk scoring focuses on unreviewed findings.
+
+## Stability Notes
+
+- [v0.6 Stability Note](docs/v0.6-stability.md)
