@@ -16,8 +16,8 @@ echo "== Risk Gate =="
 ./bin/mirrorwall risk:gate 25
 
 echo
-echo "== Release Ready =="
-./bin/mirrorwall release:ready
+echo "== Release Checkpoint =="
+./bin/mirrorwall release:checkpoint
 
 echo
 echo "== Doctor passed =="
