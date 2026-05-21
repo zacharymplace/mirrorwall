@@ -43,6 +43,13 @@ echo "== 4e. Baseline JSON parse =="
 echo "Baseline JSON is valid."
 
 echo
+echo "== 4f. Baseline diff JSON parse =="
+./bin/mirrorwall baseline:save-json >/dev/null
+./bin/mirrorwall baseline:save-json >/dev/null
+./bin/mirrorwall baseline:diff-json | python3 -m json.tool >/dev/null
+echo "Baseline diff JSON is valid."
+
+echo
 echo "== 5. Risk summary =="
 ./bin/mirrorwall risk:summary
 
