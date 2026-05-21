@@ -37,6 +37,7 @@ required_files=(
   scripts/local-baseline-report.sh
   scripts/baseline-save.sh
   scripts/baseline-latest.sh
+  scripts/baseline-json.sh
   scripts/collect-snapshot.sh
   scripts/incident-close.sh
   scripts/lockdown-note.sh
