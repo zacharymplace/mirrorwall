@@ -228,6 +228,10 @@ case "$CMD" in
     ./scripts/ci-artifacts-check.sh "${2:-}"
     ;;
 
+  doctor)
+    ./scripts/doctor.sh
+    ;;
+
   baseline:local)
     ./scripts/local-baseline-report.sh
     ;;
@@ -303,6 +307,7 @@ Mirrorwall commands:
   mirrorwall release:ready
   mirrorwall release:summary
   mirrorwall ci:artifacts:check [RUN_ID]
+  mirrorwall doctor
   mirrorwall baseline:local
   mirrorwall baseline:save
   mirrorwall baseline:latest
