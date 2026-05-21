@@ -232,6 +232,10 @@ case "$CMD" in
     ./scripts/doctor.sh
     ;;
 
+  doctor:json)
+    ./scripts/doctor-json.sh
+    ;;
+
   baseline:local)
     ./scripts/local-baseline-report.sh
     ;;
@@ -308,6 +312,7 @@ Mirrorwall commands:
   mirrorwall release:summary
   mirrorwall ci:artifacts:check [RUN_ID]
   mirrorwall doctor
+  mirrorwall doctor:json
   mirrorwall baseline:local
   mirrorwall baseline:save
   mirrorwall baseline:latest
