@@ -7,10 +7,10 @@ import subprocess
 from datetime import datetime
 
 def run_json(cmd):
-    return json.loads(subprocess.check_output(cmd, text=True))
+    return json.loads(subprocess.check_output(cmd, text=True, stderr=subprocess.DEVNULL))
 
 def run_ok(cmd):
-    result = subprocess.run(cmd, text=True, capture_output=True)
+    result = subprocess.run(cmd, text=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return {
         "command": " ".join(cmd),
         "passed": result.returncode == 0,
@@ -18,9 +18,9 @@ def run_ok(cmd):
     }
 
 health = run_json(["./bin/mirrorwall", "baseline:health-json"])
+validate = run_ok(["./bin/mirrorwall", "validate"])
 risk_gate = run_ok(["./bin/mirrorwall", "risk:gate", "25"])
 release_checkpoint = run_ok(["./bin/mirrorwall", "release:checkpoint"])
-validate = run_ok(["./bin/mirrorwall", "validate"])
 
 passed = (
     validate["passed"]
