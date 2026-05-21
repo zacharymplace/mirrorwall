@@ -35,6 +35,7 @@ required_files=(
   scripts/release-checkpoint.sh
   scripts/release-ready.sh
   scripts/local-baseline-report.sh
+  scripts/baseline-save.sh
   scripts/collect-snapshot.sh
   scripts/incident-close.sh
   scripts/lockdown-note.sh
