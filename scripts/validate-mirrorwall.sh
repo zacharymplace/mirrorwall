@@ -29,6 +29,7 @@ required_files=(
   scripts/risk-explain.sh
   scripts/risk-summary.sh
   scripts/risk-top.sh
+  scripts/risk-gate.sh
   scripts/review-log.sh
   scripts/review-open.sh
   scripts/review-clear.sh

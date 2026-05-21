@@ -54,6 +54,10 @@ echo "== 5. Risk summary =="
 ./bin/mirrorwall risk:summary
 
 echo
+echo "== 5b. Risk gate =="
+./bin/mirrorwall risk:gate 25
+
+echo
 echo "== 6. Git status =="
 git status --short
 
