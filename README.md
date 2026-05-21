@@ -46,6 +46,7 @@ Run from the repo root:
 ./bin/mirrorwall release:ready
 ./bin/mirrorwall baseline:local
 ./bin/mirrorwall baseline:save
+./bin/mirrorwall baseline:latest
 ```
 
 The CLI is intentionally local-first in v0.2. It reads inventory files, runs audit scripts, creates incident snapshots, and avoids automated destructive actions.
