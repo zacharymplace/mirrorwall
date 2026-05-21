@@ -13,7 +13,10 @@ def run_json(cmd):
 
 def count_recent_incidents():
     root = Path("incidents")
-    return sum(1 for p in root.iterdir() if p.is_dir()) if root.exists() else 0
+    ignored = {"archive", "closed"}
+    if not root.exists():
+        return 0
+    return sum(1 for p in root.iterdir() if p.is_dir() and p.name not in ignored)
 
 summary = run_json(["./bin/mirrorwall", "exposure:json"]).get("summary", {})
 canary = run_json(["./bin/mirrorwall", "canary:status"]).get("summary", {})

@@ -49,6 +49,14 @@ risk = run_json(["./bin/mirrorwall", "risk"])
 findings = exposure.get("findings", [])
 drivers = risk.get("drivers", {})
 
+def active_incident_count():
+    root = Path("incidents")
+    ignored = {"archive", "closed"}
+    if not root.exists():
+        return 0
+    return sum(1 for p in root.iterdir() if p.is_dir() and p.name not in ignored)
+
+
 groups = {}
 for finding in findings:
     if finding.get("risk") not in {"HIGH", "REVIEW"}:
@@ -104,12 +112,14 @@ if unarmed_canaries > 0:
         "recommended_action": "Paste real canary token values into the local ignored overlays, then run ./bin/mirrorwall canary:status."
     })
 
-if int(drivers.get("recent_incidents", 0)) > 0:
+recent_incidents = active_incident_count()
+
+if recent_incidents > 0:
     items.append({
         "priority": 4,
         "category": "incident_review",
         "title": "Review recent incident folders",
-        "reason": f"{drivers.get('recent_incidents')} incident folder(s) exist.",
+        "reason": f"{recent_incidents} active incident folder(s) exist.",
         "group_key": "recent_incidents",
         "evidence": {
             "primary": "incidents/",
