@@ -49,6 +49,7 @@ Run from the repo root:
 ./bin/mirrorwall release:summary
 ./bin/mirrorwall ci:artifacts:check [RUN_ID]
 ./bin/mirrorwall doctor
+./bin/mirrorwall doctor:json
 ./bin/mirrorwall baseline:local
 ./bin/mirrorwall baseline:save
 ./bin/mirrorwall baseline:latest
