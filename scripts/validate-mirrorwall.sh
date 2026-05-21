@@ -33,6 +33,7 @@ required_files=(
   scripts/release-checkpoint.sh
   scripts/release-ready.sh
   scripts/collect-snapshot.sh
+  scripts/incident-close.sh
   scripts/lockdown-note.sh
   bin/mirrorwall
 )
