@@ -24,3 +24,15 @@ jobs:
 
       - name: Run risk gate
         run: ./bin/mirrorwall risk:gate 25
+
+      - name: Write baseline JSON artifact
+        run: |
+          mkdir -p ci-artifacts
+          ./bin/mirrorwall baseline:json > ci-artifacts/mirrorwall-baseline.json
+          ./bin/mirrorwall risk:gate-json 25 > ci-artifacts/mirrorwall-risk-gate.json
+
+      - name: Upload Mirrorwall artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mirrorwall-release-check
+          path: ci-artifacts/
