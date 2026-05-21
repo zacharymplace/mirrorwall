@@ -67,10 +67,14 @@ def base(listener):
 def match(listener, allowlist):
     for item in allowlist:
         process_ok = item.get("process") in {listener["process"], "*"}
-        try:
-            port_ok = int(item.get("port", -1)) == listener["port"]
-        except ValueError:
-            port_ok = False
+        item_port = str(item.get("port", "")).strip()
+        if item_port == "*":
+            port_ok = True
+        else:
+            try:
+                port_ok = int(item_port) == listener["port"]
+            except ValueError:
+                port_ok = False
         bind_ok = item.get("bind", listener["bind"]) in {listener["bind"], "*"}
         if process_ok and port_ok and bind_ok:
             return item
