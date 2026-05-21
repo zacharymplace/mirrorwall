@@ -34,6 +34,7 @@ required_files=(
   scripts/review-clear.sh
   scripts/release-checkpoint.sh
   scripts/release-ready.sh
+  scripts/release-summary.sh
   scripts/local-baseline-report.sh
   scripts/baseline-save.sh
   scripts/baseline-latest.sh
