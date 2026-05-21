@@ -40,6 +40,7 @@ required_files=(
   scripts/baseline-json.sh
   scripts/baseline-save-json.sh
   scripts/baseline-diff.sh
+  scripts/baseline-diff-json.sh
   scripts/collect-snapshot.sh
   scripts/incident-close.sh
   scripts/lockdown-note.sh
