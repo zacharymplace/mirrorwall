@@ -38,6 +38,7 @@ required_files=(
   scripts/release-ready.sh
   scripts/release-summary.sh
   scripts/ci-artifacts-check.sh
+  scripts/doctor.sh
   scripts/local-baseline-report.sh
   scripts/baseline-save.sh
   scripts/baseline-latest.sh
