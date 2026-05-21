@@ -25,6 +25,7 @@ Run from the repo root:
 ./bin/mirrorwall canary:status
 ./bin/mirrorwall canary:template
 ./bin/mirrorwall canary:overlay:init
+./bin/mirrorwall canary:overlay:check
 ./bin/mirrorwall audit:all
 ./bin/mirrorwall exposure:classify
 ./bin/mirrorwall exposure:json

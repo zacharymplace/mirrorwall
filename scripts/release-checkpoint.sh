@@ -33,6 +33,11 @@ echo "== 4c. Canary status JSON parse =="
 echo "Canary status JSON is valid."
 
 echo
+echo "== 4d. Canary overlay check JSON parse =="
+./bin/mirrorwall canary:overlay:check | python3 -m json.tool >/dev/null
+echo "Canary overlay check JSON is valid."
+
+echo
 echo "== 5. Risk summary =="
 ./bin/mirrorwall risk:summary
 
