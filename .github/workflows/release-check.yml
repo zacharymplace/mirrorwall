@@ -32,6 +32,7 @@ jobs:
         run: |
           mkdir -p ci-artifacts
           ./bin/mirrorwall baseline:json > ci-artifacts/mirrorwall-baseline.json
+          ./bin/mirrorwall baseline:health-json > ci-artifacts/mirrorwall-health.json
           ./bin/mirrorwall risk:gate-json 25 > ci-artifacts/mirrorwall-risk-gate.json
 
       - name: Upload Mirrorwall artifacts
