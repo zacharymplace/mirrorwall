@@ -47,6 +47,7 @@ required_files=(
   scripts/baseline-diff-json.sh
   scripts/baseline-health.sh
   scripts/baseline-health-json.sh
+  scripts/baseline-health-gate.sh
   scripts/collect-snapshot.sh
   scripts/incident-close.sh
   scripts/lockdown-note.sh
