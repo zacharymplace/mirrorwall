@@ -19,6 +19,7 @@ required_files=(
   scripts/canary-template.sh
   scripts/canary-overlay-init.sh
   scripts/canary-overlay-check.sh
+  scripts/canary-arm-guide.sh
   scripts/audit-all.sh
   scripts/classify-exposure.sh
   scripts/classify-exposure-json.sh
