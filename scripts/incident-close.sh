@@ -6,11 +6,12 @@ mkdir -p "$archive_dir"
 
 stamp="$(date +"%Y%m%d-%H%M%S")"
 closed_file="$archive_dir/closed-$stamp.md"
+closed_at="$(date +"%Y-%m-%dT%H:%M:%S%z")"
 
 cat > "$closed_file" <<LOG
 # Closed Incident Review
 
-Closed at: $(date -Is)
+Closed at: $closed_at
 
 Reason:
 Reviewed current incident folders and found no active follow-up required.
