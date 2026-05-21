@@ -30,6 +30,7 @@ required_files=(
   scripts/risk-summary.sh
   scripts/risk-top.sh
   scripts/risk-gate.sh
+  scripts/risk-gate-json.sh
   scripts/review-log.sh
   scripts/review-open.sh
   scripts/review-clear.sh
