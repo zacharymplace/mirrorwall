@@ -1,0 +1,7 @@
+{
+  "system": "Hermes",
+  "repo": "mirrorwall",
+  "defaultProject": "hermes-dev",
+  "tracePrefix": "mirrorwall",
+  "enabled": true
+}
