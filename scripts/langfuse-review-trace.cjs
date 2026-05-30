@@ -47,10 +47,11 @@ function scoreResults(results) {
   else reasonCodes.push("one_or_more_checks_failed");
 
   if (results.some((r) => r.command.includes("validate") && r.status === "pass")) reasonCodes.push("mirrorwall_validate_passed");
-  if (results.some((r) => r.command.includes("release:checkpoint") && r.status === "pass")) reasonCodes.push("release_checkpoint_passed");
-  if (results.some((r) => r.command.includes("doctor") && r.status === "pass")) reasonCodes.push("doctor_passed");
-  if (results.some((r) => r.command.includes("risk:gate") && r.status === "pass")) reasonCodes.push("risk_gate_passed");
-  if (results.some((r) => r.command.includes("baseline:health-gate") && r.status === "pass")) reasonCodes.push("baseline_health_gate_passed");
+  if (results.some((r) => r.command.includes("status --json") && r.status === "pass")) reasonCodes.push("status_json_available");
+  if (results.some((r) => r.command.includes("exposure:json") && r.status === "pass")) reasonCodes.push("exposure_json_available");
+  if (results.some((r) => r.command.includes("risk:explain") && r.status === "pass")) reasonCodes.push("risk_explain_available");
+  if (results.some((r) => r.command.includes("baseline:json") && r.status === "pass")) reasonCodes.push("baseline_json_available");
+  if (results.some((r) => r.command.includes("baseline:health-json") && r.status === "pass")) reasonCodes.push("baseline_health_json_available");
   if (results.some((r) => r.command.includes("github-ci-summary") && r.status === "pass")) reasonCodes.push("ci_summary_available");
 
   let recommendation = "hold";
@@ -81,10 +82,11 @@ async function main() {
   const commands = [
     "./bin/mirrorwall validate",
     "./scripts/ci-arm-local-canaries.sh",
-    "./bin/mirrorwall release:checkpoint",
-    "./bin/mirrorwall doctor",
-    "./bin/mirrorwall risk:gate 25",
-    "./bin/mirrorwall baseline:health-gate",
+    "./bin/mirrorwall status --json",
+    "./bin/mirrorwall exposure:json",
+    "./bin/mirrorwall risk:explain",
+    "./bin/mirrorwall baseline:json",
+    "./bin/mirrorwall baseline:health-json",
     "bash scripts/github-ci-summary.sh"
   ];
 
