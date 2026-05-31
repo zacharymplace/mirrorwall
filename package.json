@@ -9,7 +9,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "hermes:standard:verify": "node scripts/verify-hermes-observability-standard.cjs",
-    "hermes:observe": "npm run hermes:standard:verify && node scripts/langfuse-review-trace.cjs && bash scripts/github-ci-summary.sh"
+    "hermes:observe": "npm run hermes:standard:verify && node scripts/langfuse-review-trace.cjs && bash scripts/github-ci-summary.sh",
+    "trace:review": "node scripts/langfuse-review-trace.cjs"
   },
   "repository": {
     "type": "git",
