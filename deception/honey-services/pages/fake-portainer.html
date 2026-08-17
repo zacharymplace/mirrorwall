@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portainer</title>
+<style>
+  body { background: #f4f5f7; color: #1c1c28; font-family: -apple-system, Helvetica, Arial, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+  .box { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); border-radius: 6px; padding: 32px; width: 320px; }
+  h1 { font-size: 18px; margin: 0 0 24px; color: #13c9c9; }
+  label { display: block; font-size: 13px; margin: 12px 0 4px; }
+  input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #d3d5db; border-radius: 3px; }
+  button { margin-top: 20px; width: 100%; padding: 9px; background: #13c9c9; border: none; border-radius: 3px; color: #fff; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>Portainer</h1>
+    <form method="POST" action="/">
+      <label for="user">Username</label>
+      <input id="user" name="username" type="text" autocomplete="username">
+      <label for="pass">Password</label>
+      <input id="pass" name="password" type="password" autocomplete="current-password">
+      <button type="submit">Log in</button>
+    </form>
+  </div>
+</body>
+</html>

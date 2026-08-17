@@ -18,3 +18,6 @@ incidents/review-log.md
 
 # Generated baseline reports
 baselines/
+
+# Local honey-service smoke-test logs (real logs live only on sentra-core)
+deception/honey-services/logs/

@@ -24,4 +24,8 @@ echo "== 4. Audit exposure =="
 ./bin/mirrorwall audit
 
 echo
+echo "== 5. Audit service decoys =="
+./bin/mirrorwall service-decoy:status
+
+echo
 echo "== Full audit completed =="

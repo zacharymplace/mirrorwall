@@ -22,3 +22,42 @@ canaries:
       - admin_docs
       - service_configs
     severity_on_trigger: high
+
+  # honey_service canaries are all severity: critical, unlike the file-based
+  # canaries above. A honey-file can be reached by anyone with filesystem or
+  # repo access; a honey-service can only be hit by something already
+  # positioned on the Tailscale network -- a stronger positive signal than
+  # the real services' medium/high criticality split in inventory/services.yaml.
+  - id: fake-grafana
+    type: honey_service
+    location: deception/honey-services/pages/fake-grafana.html
+    nearby_real_assets:
+      - grafana
+      - sentra-core
+    severity_on_trigger: critical
+
+  - id: fake-prometheus
+    type: honey_service
+    location: deception/honey-services/pages/fake-prometheus.html
+    nearby_real_assets:
+      - prometheus
+      - sentra-core
+    severity_on_trigger: critical
+
+  - id: fake-portainer
+    type: honey_service
+    location: deception/honey-services/pages/fake-portainer.html
+    nearby_real_assets:
+      - portainer
+      - sentra-core
+      - docker_socket
+    severity_on_trigger: critical
+
+  - id: fake-n8n
+    type: honey_service
+    location: deception/honey-services/pages/fake-n8n.html
+    nearby_real_assets:
+      - n8n
+      - sentra-core
+      - webhooks
+    severity_on_trigger: critical

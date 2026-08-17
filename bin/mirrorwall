@@ -134,6 +134,18 @@ case "$CMD" in
     ./scripts/canary-arm-guide.sh
     ;;
 
+  service-decoy:template)
+    ./scripts/service-decoy-template.sh
+    ;;
+
+  service-decoy:deploy:guide)
+    ./scripts/service-decoy-deploy-guide.sh
+    ;;
+
+  service-decoy:status)
+    ./scripts/service-decoy-status.sh
+    ;;
+
   audit:all)
     ./scripts/audit-all.sh
     ;;
@@ -289,6 +301,9 @@ Mirrorwall commands:
   mirrorwall canary:overlay:init
   mirrorwall canary:overlay:check
   mirrorwall canary:arm:guide
+  mirrorwall service-decoy:template
+  mirrorwall service-decoy:deploy:guide
+  mirrorwall service-decoy:status
   mirrorwall audit:all
   mirrorwall exposure:classify
   mirrorwall exposure:json

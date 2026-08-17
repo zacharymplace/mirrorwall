@@ -50,6 +50,11 @@ echo "== 4f. Baseline diff JSON parse =="
 echo "Baseline diff JSON is valid."
 
 echo
+echo "== 4g. Service decoy status JSON parse =="
+./bin/mirrorwall service-decoy:status | python3 -m json.tool >/dev/null
+echo "Service decoy status JSON is valid."
+
+echo
 echo "== 5. Risk summary =="
 ./bin/mirrorwall risk:summary
 
