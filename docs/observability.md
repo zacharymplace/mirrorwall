@@ -1,16 +1,13 @@
 # Observability
 
-This repo emits local Hermes workflow traces to self-hosted Langfuse.
+This repo emits local Hermes workflow traces to Langfuse Cloud
+(`LANGFUSE_HOST` in `~/.config/hermes/langfuse.env`).
 
 ## Shared Standard
 
 This repo follows the shared Hermes observability standard:
 
 https://github.com/zacharymplace/hermes-observability
-
-## Langfuse Local
-
-http://localhost:3000
 
 ## Env
 
