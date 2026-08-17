@@ -20,6 +20,7 @@ def count_recent_incidents():
 
 summary = run_json(["./bin/mirrorwall", "exposure:json"]).get("summary", {})
 canary = run_json(["./bin/mirrorwall", "canary:status"]).get("summary", {})
+allowlist = run_json(["./bin/mirrorwall", "allowlist:expired"]).get("summary", {})
 
 high = int(summary.get("high", 0))
 review = int(summary.get("review", 0))
@@ -31,12 +32,17 @@ total_canaries = int(canary.get("total", 0))
 armed_canaries = int(canary.get("armed", 0))
 unarmed_canaries = max(total_canaries - armed_canaries, 0)
 
+expired_allowlist = int(allowlist.get("expired", 0))
+expiring_soon_allowlist = int(allowlist.get("expiring_soon", 0))
+
 incidents = count_recent_incidents()
 
 score = min(
     unreviewed_high * 25
     + unreviewed_review * 10
     + unarmed_canaries * 5
+    + expired_allowlist * 10
+    + expiring_soon_allowlist * 3
     + min(incidents * 10, 30),
     100
 )
@@ -55,6 +61,8 @@ print(json.dumps({
         "total_canaries": total_canaries,
         "armed_canaries": armed_canaries,
         "unarmed_canaries": unarmed_canaries,
+        "expired_allowlist": expired_allowlist,
+        "expiring_soon_allowlist": expiring_soon_allowlist,
         "recent_incidents": incidents
     }
 }, indent=2))

@@ -94,11 +94,32 @@ for key, group in groups.items():
             "recommended_action": "Identify the owning app and decide whether LAN-wide exposure is expected."
         })
 
+allowlist_expiry = run_json(["./bin/mirrorwall", "allowlist:expired"])
+expired_listeners = allowlist_expiry.get("expired", [])
+expiring_listeners = allowlist_expiry.get("expiring_soon", [])
+
+if expired_listeners:
+    ids = [item.get("id", "unknown") for item in expired_listeners]
+    items.append({
+        "priority": 3,
+        "category": "expired_allowlist",
+        "title": "Re-review expired allowlist entries",
+        "reason": f"{len(expired_listeners)} allowlisted listener(s) passed their review expiry date.",
+        "group_key": "expired_allowlist",
+        "evidence": {
+            "primary": ", ".join(ids),
+            "listener_count": len(ids),
+            "address_families": [],
+            "raw_entries": ids
+        },
+        "recommended_action": "Re-review each listener in inventory/allowed-listeners.yaml and update its expires date, or remove the entry if it's no longer allowed."
+    })
+
 unarmed_canaries = int(drivers.get("unarmed_canaries", drivers.get("canary_placeholders", 0)))
 
 if unarmed_canaries > 0:
     items.append({
-        "priority": 3,
+        "priority": 4,
         "category": "unarmed_canaries",
         "title": "Arm local canary overlays",
         "reason": f"{unarmed_canaries} canary file(s) are not armed yet.",
@@ -112,11 +133,28 @@ if unarmed_canaries > 0:
         "recommended_action": "Paste real canary token values into the local ignored overlays, then run ./bin/mirrorwall canary:status."
     })
 
+if expiring_listeners:
+    ids = [item.get("id", "unknown") for item in expiring_listeners]
+    items.append({
+        "priority": 5,
+        "category": "expiring_allowlist",
+        "title": "Allowlist entries expiring soon",
+        "reason": f"{len(expiring_listeners)} allowlisted listener(s) expire within 14 days.",
+        "group_key": "expiring_allowlist",
+        "evidence": {
+            "primary": ", ".join(ids),
+            "listener_count": len(ids),
+            "address_families": [],
+            "raw_entries": ids
+        },
+        "recommended_action": "Re-review before the expiry date so the listener doesn't silently fall out of the allowlist."
+    })
+
 recent_incidents = active_incident_count()
 
 if recent_incidents > 0:
     items.append({
-        "priority": 4,
+        "priority": 6,
         "category": "incident_review",
         "title": "Review recent incident folders",
         "reason": f"{recent_incidents} active incident folder(s) exist.",
