@@ -77,3 +77,4 @@ Mirrorwall distinguishes allowed exposure from unreviewed exposure. Allowed list
 ## Stability Notes
 
 - [v0.6 Stability Note](docs/v0.6-stability.md)
+- [v0.7 Planning](docs/v0.7-planning.md)
