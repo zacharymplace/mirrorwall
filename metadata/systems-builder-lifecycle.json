@@ -1,0 +1,57 @@
+{
+  "schema_version": "systems-builder-lifecycle-v1",
+  "system_id": "mirrorwall",
+  "display_name": "Mirrorwall",
+  "phase": "validate",
+  "condition": "blocked",
+  "source": {
+    "repository": "zacharymplace/mirrorwall",
+    "path": ".",
+    "branch": "main",
+    "commit": "496d8af"
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "reference": "npm test",
+      "result": "pass-11-tests"
+    },
+    {
+      "kind": "host-risk-gate",
+      "reference": "./bin/mirrorwall doctor",
+      "result": "failed-risk-35-max-25"
+    },
+    {
+      "kind": "decoy-artifact",
+      "reference": "./bin/mirrorwall service-decoy:status",
+      "result": "artifact-only"
+    },
+    {
+      "kind": "limitation",
+      "reference": "docs/v0.7-planning.md",
+      "result": "deployment-unverified"
+    }
+  ],
+  "last_verified_at": "2026-08-24T20:30:05Z",
+  "next_action": {
+    "description": "Review the wildcard listeners on ports 9090 and 3000, reduce or explicitly authorize their exposure, rerun the risk gate, and separately verify the decoy services before claiming deployment.",
+    "command": "./bin/mirrorwall doctor"
+  },
+  "blockers": [
+    "The live host risk gate scores 35 against a maximum allowed score of 25.",
+    "Wildcard Docker listeners on ports 9090 and 3000 require an explicit exposure decision.",
+    "Honey-service artifacts have not been verified as running on sentra-core or another target.",
+    "Host-dependent exposure and risk scripts do not yet have deterministic automated coverage."
+  ],
+  "capabilities": [
+    "listener-exposure-audit",
+    "allowlist-expiry-review",
+    "risk-scoring",
+    "risk-explanation",
+    "risk-gating",
+    "canary-mapping",
+    "decoy-service-artifacts",
+    "baseline-diffing",
+    "ethical-response-boundaries"
+  ]
+}
