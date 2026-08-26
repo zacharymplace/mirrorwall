@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-08-26T01:42:41.531Z",
+  "filters": {
+    "tag": null,
+    "search": null
+  },
+  "count": 7,
+  "events": [
+    {
+      "id": "evt_atlas_created",
+      "title": "Atlas repo initialized",
+      "type": "repo_initialized",
+      "occurred_at": "2026-07-02T05:55:47.739Z",
+      "created_at": "2026-07-02T05:55:47.739Z",
+      "source": "atlas-smoke-test",
+      "tags": [],
+      "path": "atlas/events/atlas-created.json"
+    },
+    {
+      "id": "evt_proofyard_added_to_atlas",
+      "title": "Proofyard added to Atlas",
+      "type": "repository_added",
+      "occurred_at": "2026-07-02T05:58:38.178Z",
+      "created_at": "2026-07-02T05:58:38.178Z",
+      "source": "atlas-cli",
+      "tags": [
+        "proofyard",
+        "atlas"
+      ],
+      "path": "atlas/events/proofyard-added-to-atlas.json"
+    },
+    {
+      "id": "evt_atlas_self_ingested",
+      "title": "Atlas Self ingested into Atlas",
+      "type": "repository_ingested",
+      "occurred_at": "2026-07-02T06:28:45.203Z",
+      "created_at": "2026-07-02T06:28:45.203Z",
+      "source": "atlas-ingest-repo",
+      "tags": [
+        "repo",
+        "atlas",
+        "self",
+        "registry"
+      ],
+      "path": "atlas/events/atlas-self-ingested.json"
+    },
+    {
+      "id": "evt_ops_clarity_sprint_ingested",
+      "title": "Ops Clarity Sprint ingested into Atlas",
+      "type": "repository_ingested",
+      "occurred_at": "2026-07-02T06:29:57.450Z",
+      "created_at": "2026-07-02T06:29:57.450Z",
+      "source": "atlas-ingest-repo",
+      "tags": [
+        "repo",
+        "hermes",
+        "sentra",
+        "operations"
+      ],
+      "path": "atlas/events/ops-clarity-sprint-ingested.json"
+    },
+    {
+      "id": "evt_atlas_self_updated",
+      "title": "Atlas Self updated in Atlas",
+      "type": "repository_updated",
+      "occurred_at": "2026-07-02T06:38:46.088Z",
+      "created_at": "2026-07-02T06:38:46.088Z",
+      "source": "atlas-ingest-repo",
+      "tags": [
+        "repo",
+        "atlas",
+        "self",
+        "registry"
+      ],
+      "path": "atlas/events/atlas-self-updated.json"
+    },
+    {
+      "id": "evt_proofyard_updated",
+      "title": "Proofyard updated in Atlas",
+      "type": "repository_updated",
+      "occurred_at": "2026-07-02T06:38:46.124Z",
+      "created_at": "2026-07-02T06:38:46.124Z",
+      "source": "atlas-ingest-repo",
+      "tags": [
+        "repo",
+        "proofyard",
+        "evidence",
+        "credibility"
+      ],
+      "path": "atlas/events/proofyard-updated.json"
+    },
+    {
+      "id": "evt_ops_clarity_sprint_updated",
+      "title": "Ops Clarity Sprint updated in Atlas",
+      "type": "repository_updated",
+      "occurred_at": "2026-07-02T07:34:19.900Z",
+      "created_at": "2026-07-02T07:34:19.900Z",
+      "source": "atlas-ingest-repo",
+      "tags": [
+        "repo",
+        "hermes",
+        "sentra",
+        "operations"
+      ],
+      "path": "atlas/events/ops-clarity-sprint-updated.json"
+    }
+  ]
+}

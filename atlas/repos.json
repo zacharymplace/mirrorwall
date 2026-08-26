@@ -1,0 +1,189 @@
+{
+  "generated_at": "2026-08-26T01:42:41.425Z",
+  "count": 5,
+  "repos": [
+    {
+      "id": "obj_atlas_repo",
+      "title": "Atlas Repository",
+      "status": "active",
+      "path": ".",
+      "package_name": "atlas",
+      "remote": "git@github.com:zacharymplace/atlas.git",
+      "branch": "main",
+      "head": "ca68dfc",
+      "updated_at": "2026-07-03T01:08:12.882896Z",
+      "tags": [
+        "atlas",
+        "repo",
+        "memory-layer"
+      ],
+      "event_count": 0,
+      "latest_event": null,
+      "events": [],
+      "object_path": "atlas/objects/atlas-repo.json"
+    },
+    {
+      "id": "obj_atlas_self",
+      "title": "Atlas Self",
+      "status": "active",
+      "path": "/Users/zplace/dev/atlas",
+      "package_name": "atlas",
+      "remote": null,
+      "branch": "main",
+      "head": "98ad7f8",
+      "updated_at": "2026-07-02T06:38:46.088Z",
+      "tags": [
+        "repo",
+        "atlas",
+        "self",
+        "registry"
+      ],
+      "event_count": 2,
+      "latest_event": {
+        "id": "evt_atlas_self_updated",
+        "type": "repository_updated",
+        "title": "Atlas Self updated in Atlas",
+        "occurred_at": "2026-07-02T06:38:46.088Z",
+        "created_at": "2026-07-02T06:38:46.088Z",
+        "source": "atlas-ingest-repo",
+        "tags": [
+          "repo",
+          "atlas",
+          "self",
+          "registry"
+        ],
+        "object_id": "obj_atlas_self"
+      },
+      "events": [
+        {
+          "id": "evt_atlas_self_ingested",
+          "type": "repository_ingested",
+          "title": "Atlas Self ingested into Atlas",
+          "occurred_at": "2026-07-02T06:28:45.203Z",
+          "path": "atlas/events/atlas-self-ingested.json"
+        },
+        {
+          "id": "evt_atlas_self_updated",
+          "type": "repository_updated",
+          "title": "Atlas Self updated in Atlas",
+          "occurred_at": "2026-07-02T06:38:46.088Z",
+          "path": "atlas/events/atlas-self-updated.json"
+        }
+      ],
+      "object_path": "atlas/objects/atlas-self.json"
+    },
+    {
+      "id": "obj_hermes",
+      "title": "Hermes",
+      "status": "active",
+      "path": null,
+      "package_name": null,
+      "remote": "git@github.com:zacharymplace/ops-clarity-sprint.git",
+      "branch": "main",
+      "head": "4059a12",
+      "updated_at": "2026-07-03T00:12:00.000Z",
+      "tags": [
+        "hermes",
+        "agentic-ops",
+        "governance"
+      ],
+      "event_count": 0,
+      "latest_event": null,
+      "events": [],
+      "object_path": "atlas/objects/hermes.json"
+    },
+    {
+      "id": "obj_ops_clarity_sprint",
+      "title": "Ops Clarity Sprint",
+      "status": "active",
+      "path": "/Users/zplace/dev/ops-clarity-sprint",
+      "package_name": "ops-clarity-sprint",
+      "remote": "https://github.com/zacharymplace/ops-clarity-sprint.git",
+      "branch": "main",
+      "head": "be2b1f8",
+      "updated_at": "2026-07-02T07:34:19.900Z",
+      "tags": [
+        "repo",
+        "hermes",
+        "sentra",
+        "operations"
+      ],
+      "event_count": 2,
+      "latest_event": {
+        "id": "evt_ops_clarity_sprint_updated",
+        "type": "repository_updated",
+        "title": "Ops Clarity Sprint updated in Atlas",
+        "occurred_at": "2026-07-02T07:34:19.900Z",
+        "created_at": "2026-07-02T07:34:19.900Z",
+        "source": "atlas-ingest-repo",
+        "tags": [
+          "repo",
+          "hermes",
+          "sentra",
+          "operations"
+        ],
+        "object_id": "obj_ops_clarity_sprint"
+      },
+      "events": [
+        {
+          "id": "evt_ops_clarity_sprint_ingested",
+          "type": "repository_ingested",
+          "title": "Ops Clarity Sprint ingested into Atlas",
+          "occurred_at": "2026-07-02T06:29:57.450Z",
+          "path": "atlas/events/ops-clarity-sprint-ingested.json"
+        },
+        {
+          "id": "evt_ops_clarity_sprint_updated",
+          "type": "repository_updated",
+          "title": "Ops Clarity Sprint updated in Atlas",
+          "occurred_at": "2026-07-02T07:34:19.900Z",
+          "path": "atlas/events/ops-clarity-sprint-updated.json"
+        }
+      ],
+      "object_path": "atlas/objects/ops-clarity-sprint.json"
+    },
+    {
+      "id": "obj_proofyard",
+      "title": "Proofyard",
+      "status": "active",
+      "path": "/Users/zplace/dev/proofyard",
+      "package_name": "proofyard",
+      "remote": "git@github.com:zacharymplace/proofyard.git",
+      "branch": "main",
+      "head": "cf7a0a5",
+      "updated_at": "2026-07-02T06:38:46.124Z",
+      "tags": [
+        "proofyard",
+        "evidence",
+        "credibility",
+        "repo"
+      ],
+      "event_count": 1,
+      "latest_event": {
+        "id": "evt_proofyard_updated",
+        "type": "repository_updated",
+        "title": "Proofyard updated in Atlas",
+        "occurred_at": "2026-07-02T06:38:46.124Z",
+        "created_at": "2026-07-02T06:38:46.124Z",
+        "source": "atlas-ingest-repo",
+        "tags": [
+          "repo",
+          "proofyard",
+          "evidence",
+          "credibility"
+        ],
+        "object_id": "obj_proofyard"
+      },
+      "events": [
+        {
+          "id": "evt_proofyard_updated",
+          "type": "repository_updated",
+          "title": "Proofyard updated in Atlas",
+          "occurred_at": "2026-07-02T06:38:46.124Z",
+          "path": "atlas/events/proofyard-updated.json"
+        }
+      ],
+      "object_path": "atlas/objects/proofyard.json"
+    }
+  ]
+}

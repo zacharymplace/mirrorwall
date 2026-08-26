@@ -10,7 +10,10 @@
     "test": "node --test test/*.test.js",
     "hermes:standard:verify": "node scripts/verify-hermes-observability-standard.cjs",
     "hermes:observe": "npm run hermes:standard:verify && node scripts/langfuse-review-trace.cjs && bash scripts/github-ci-summary.sh",
-    "trace:review": "node scripts/langfuse-review-trace.cjs"
+    "trace:review": "node scripts/langfuse-review-trace.cjs",
+    "atlas:import": "node scripts/atlas-import.cjs",
+    "atlas:confirm-import": "node scripts/atlas-confirm-import.cjs",
+    "atlas:confirm-import:sync": "node scripts/atlas-confirm-import.cjs --sync"
   },
   "repository": {
     "type": "git",
