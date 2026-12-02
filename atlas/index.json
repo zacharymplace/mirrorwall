@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-02T22:48:44.415Z",
+  "generated_at": "2026-12-02T22:59:05.830Z",
   "counts": {
     "objects": 7,
     "events": 7,
-    "claims": 6,
+    "claims": 7,
     "evidence": 2,
     "relationships": 6
   },
@@ -102,6 +102,12 @@
         "title": "Atlas is the memory layer",
         "type": "claims",
         "path": "atlas/claims/atlas-purpose.json"
+      },
+      {
+        "id": "claim_governance_engine_import_confirmed",
+        "title": "Governance Engine confirmed Atlas import",
+        "type": "claims",
+        "path": "atlas/claims/governance-engine-import-confirmation.json"
       },
       {
         "id": "claim_hermes_import_confirmed",
