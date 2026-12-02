@@ -1,6 +1,6 @@
 # Atlas Relationships
 
-Generated: 2026-08-26T01:42:41.742Z
+Generated: 2026-12-02T22:48:45.064Z
 
 Count: 6
 

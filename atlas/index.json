@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-08-26T01:42:41.166Z",
+  "generated_at": "2026-12-02T22:48:44.415Z",
   "counts": {
     "objects": 7,
     "events": 7,
-    "claims": 3,
+    "claims": 6,
     "evidence": 2,
     "relationships": 6
   },
@@ -102,6 +102,24 @@
         "title": "Atlas is the memory layer",
         "type": "claims",
         "path": "atlas/claims/atlas-purpose.json"
+      },
+      {
+        "id": "claim_hermes_import_confirmed",
+        "title": "Hermes confirmed Atlas import",
+        "type": "claims",
+        "path": "atlas/claims/hermes-import-confirmation.json"
+      },
+      {
+        "id": "claim_mirrorwall_import_confirmed",
+        "title": "Mirrorwall confirmed Atlas import",
+        "type": "claims",
+        "path": "atlas/claims/mirrorwall-import-confirmation.json"
+      },
+      {
+        "id": "claim_proofyard_import_confirmed",
+        "title": "Proofyard confirmed Atlas import",
+        "type": "claims",
+        "path": "atlas/claims/proofyard-import-confirmation.json"
       },
       {
         "id": "claim_proofyard_is_part_of_atlas_memory_graph",

@@ -1,6 +1,6 @@
 # Atlas Reasoning Report
 
-Generated: 2026-08-26T01:42:41.843Z
+Generated: 2026-12-02T22:48:45.181Z
 
 Query: Ops Clarity Sprint
 
