@@ -1,8 +1,16 @@
-#!/usr/bin/env bash
+#!/bin/bash
 set -euo pipefail
 
 CMD="${1:-status}"
 ARG="${2:-}"
+
+# Take the macOS socket listing here and hand it down. netstat prints nothing (and still
+# exits 0) when it runs underneath Homebrew's bash or a Homebrew or pyenv Python, and most
+# Mirrorwall scripts go through one of those before reaching the scan. Hence /bin/bash above.
+if [ -z "${MIRRORWALL_NETSTAT:-}" ] && [ "$(uname -s)" = "Darwin" ]; then
+  MIRRORWALL_NETSTAT="$(PATH="$PATH:/usr/sbin:/sbin" netstat -anvl -p tcp 2>/dev/null || true)"
+  export MIRRORWALL_NETSTAT
+fi
 
 count_yaml_ids() {
   local file="$1"

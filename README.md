@@ -77,6 +77,17 @@ inventory/allowed-listeners.yaml
 
 Mirrorwall distinguishes allowed exposure from unreviewed exposure. Allowed listeners are still visible, but risk scoring focuses on unreviewed findings.
 
+## Listener Coverage
+
+The exposure scan merges two views, neither of which needs sudo: `lsof` for your
+own processes, and `netstat` (macOS) or `ss` (Linux) for every listening TCP
+socket, including those owned by root and other accounts. `exposure:json` reports
+this under `coverage`. If `complete` is `false`, treat a low score with suspicion:
+some listeners were not visible. On macOS, run the scan through `bin/mirrorwall`:
+calling a script directly can put `netstat` underneath a Homebrew shell or Python,
+where it returns nothing. On Linux, `ss` does not name other users'
+processes without elevated rights, so they appear as `unknown`.
+
 ## Stability Notes
 
 - [v0.6 Stability Note](docs/v0.6-stability.md)

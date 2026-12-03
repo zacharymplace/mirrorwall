@@ -3,7 +3,6 @@ set -euo pipefail
 
 python3 - <<'PY'
 import json
-import re
 import subprocess
 from pathlib import Path
 
@@ -14,26 +13,18 @@ def run_json(cmd):
     except Exception:
         return {}
 
-def listener_key(raw):
-    # lsof-ish shape:
-    # COMMAND PID USER ... TCP *:7000 (LISTEN)
-    parts = raw.split()
-    command = parts[0] if len(parts) > 0 else "unknown"
-    pid = parts[1] if len(parts) > 1 else "unknown"
-
-    port_match = re.search(r":(\d+)\s+\(LISTEN\)", raw)
-    port = port_match.group(1) if port_match else "unknown"
-
-    # Group IPv4/IPv6 entries for same command/pid/port.
-    return f"{command}:{pid}:{port}"
+def listener_key(finding):
+    # Group IPv4/IPv6 entries for same process/pid/port.
+    return f"{finding.get('process', 'unknown')}:{finding.get('pid', 'unknown')}:{finding.get('port', 'unknown')}"
 
 def summarize_evidence(group):
     raws = [item.get("raw", "") for item in group]
     first = raws[0] if raws else ""
     families = []
-    if any("IPv4" in raw for raw in raws):
+    # lsof says IPv4/IPv6; netstat says tcp4/tcp6/tcp46.
+    if any("IPv4" in raw or raw.startswith("tcp4") for raw in raws):
         families.append("IPv4")
-    if any("IPv6" in raw for raw in raws):
+    if any("IPv6" in raw or raw.startswith("tcp6") or raw.startswith("tcp46") for raw in raws):
         families.append("IPv6")
 
     return {
@@ -63,7 +54,7 @@ for finding in findings:
         continue
     if finding.get("allowed"):
         continue
-    key = listener_key(finding.get("raw", ""))
+    key = listener_key(finding)
     groups.setdefault(key, []).append(finding)
 
 items = []

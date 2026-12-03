@@ -18,10 +18,11 @@ function writeFile(cwd, relativePath, contents) {
   fs.writeFileSync(target, contents);
 }
 
-function runMirrorwall(cwd, args) {
+function runMirrorwall(cwd, args, env = {}) {
   return execFileSync(path.join(cwd, "bin", "mirrorwall"), args, {
     cwd,
     encoding: "utf8",
+    env: { ...process.env, ...env },
   });
 }
 

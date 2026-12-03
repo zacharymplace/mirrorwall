@@ -15,6 +15,9 @@ from pathlib import Path
 
 data = json.loads(Path(sys.argv[1]).read_text())
 
+for warning in data.get("coverage", {}).get("warnings", []):
+    print(f"WARNING: {warning}")
+
 for item in data.get("findings", []):
     marker = " ALLOWED" if item.get("allowed") else ""
     allowlist = f" [{item.get('allowlist_id')}]" if item.get("allowlist_id") else ""
