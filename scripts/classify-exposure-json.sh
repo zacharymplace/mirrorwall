@@ -2,53 +2,43 @@
 set -euo pipefail
 
 python3 - <<'PY'
-import json, re, subprocess
+import json, os, subprocess
 from pathlib import Path
 
 SENSITIVE_PORTS = {22, 5000, 5678, 7000, 9090, 9443}
-ALLOWLIST_PATH = Path("inventory/allowed-listeners.yaml")
+
+# The CI entries describe GitHub's hosted runner image, so they must never apply to a
+# machine you operate, including a self-hosted runner.
+def allowlist_paths():
+    paths = [Path("inventory/allowed-listeners.yaml")]
+    if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted":
+        paths.append(Path("inventory/allowed-listeners.ci.yaml"))
+    return paths
 
 def load_allowlist():
     items = []
-    current = None
-    if not ALLOWLIST_PATH.exists():
-        return items
-    for raw in ALLOWLIST_PATH.read_text().splitlines():
-        s = raw.strip()
-        if not s or s.startswith("#"):
+    for path in allowlist_paths():
+        if not path.exists():
             continue
-        if s.startswith("- id:"):
-            if current:
-                items.append(current)
-            current = {"id": s.split(":", 1)[1].strip().strip('"')}
-        elif current and ":" in s:
-            k, v = s.split(":", 1)
-            current[k.strip()] = v.strip().strip('"')
-    if current:
-        items.append(current)
+        current = None
+        for raw in path.read_text().splitlines():
+            s = raw.strip()
+            if not s or s.startswith("#"):
+                continue
+            if s.startswith("- id:"):
+                if current:
+                    items.append(current)
+                current = {"id": s.split(":", 1)[1].strip().strip('"')}
+            elif current and ":" in s:
+                k, v = s.split(":", 1)
+                current[k.strip()] = v.strip().strip('"')
+        if current:
+            items.append(current)
     return items
 
-def get_lines():
-    try:
-        out = subprocess.check_output(["lsof", "-nP", "-iTCP", "-sTCP:LISTEN"], stderr=subprocess.DEVNULL, text=True)
-        return out.splitlines()[1:]
-    except Exception:
-        try:
-            out = subprocess.check_output(["ss", "-tulpen"], stderr=subprocess.DEVNULL, text=True)
-            return out.splitlines()[1:]
-        except Exception:
-            return []
-
-def parse(raw):
-    parts = raw.split()
-    process = parts[0] if parts else "unknown"
-    pid = parts[1] if len(parts) > 1 else "unknown"
-    m = re.search(r":(\d+)\s+\(LISTEN\)", raw) or re.search(r":(\d+)\b", raw)
-    port = int(m.group(1)) if m else None
-    loopback = "127.0.0.1:" in raw or "[::1]:" in raw or "localhost:" in raw
-    wildcard = "TCP *:" in raw or "TCP [::]:" in raw or "0.0.0.0:" in raw or "*:" in raw
-    bind = "loopback" if loopback else "wildcard" if wildcard else "specific"
-    return {"process": process, "pid": pid, "port": port, "bind": bind, "raw": raw}
+def collect():
+    out = subprocess.check_output(["python3", "scripts/collect-listeners.py"], text=True)
+    return json.loads(out)
 
 def base(listener):
     risk = "LOW"
@@ -83,10 +73,9 @@ def match(listener, allowlist):
 allowlist = load_allowlist()
 findings = []
 
-for raw in get_lines():
-    if not raw.strip():
-        continue
-    listener = parse(raw)
+collected = collect()
+
+for listener in collected["listeners"]:
     risk, reason = base(listener)
     allowed = False
     allowlist_id = None
@@ -119,5 +108,5 @@ summary = {
     "total": len(findings),
 }
 
-print(json.dumps({"summary": summary, "findings": findings}, indent=2))
+print(json.dumps({"summary": summary, "coverage": collected["coverage"], "findings": findings}, indent=2))
 PY

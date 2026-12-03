@@ -5,7 +5,7 @@ allowed_listeners:
     bind: wildcard
     risk_override: REVIEW
     reason: "macOS continuity/nearby-device listener. Port changes across sessions; reviewed by process and wildcard bind. Review periodically."
-    expires: "2026-11-15"
+    expires: "2027-03-02"
 
   # Add reviewed services here after confirming ownership.
 
@@ -15,7 +15,7 @@ allowed_listeners:
     bind: wildcard
     risk_override: REVIEW
     reason: "Reviewed macOS Control Center listener from /System/Library/CoreServices/ControlCenter.app."
-    expires: "2026-11-15"
+    expires: "2027-03-02"
 
   - id: macos-controlcenter-7000
     process: ControlCe
@@ -23,4 +23,4 @@ allowed_listeners:
     bind: wildcard
     risk_override: REVIEW
     reason: "Reviewed macOS Control Center listener from /System/Library/CoreServices/ControlCenter.app."
-    expires: "2026-11-15"
+    expires: "2027-03-02"

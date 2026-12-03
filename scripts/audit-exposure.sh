@@ -9,13 +9,7 @@ hostname || true
 echo
 
 echo "== Listening ports =="
-if command -v ss >/dev/null 2>&1; then
-  ss -tulpen
-elif command -v lsof >/dev/null 2>&1; then
-  lsof -nP -iTCP -sTCP:LISTEN
-else
-  echo "No ss or lsof found."
-fi
+python3 ./scripts/collect-listeners.py --text
 
 echo
 ./scripts/classify-exposure.sh

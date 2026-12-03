@@ -12,7 +12,21 @@ echo "== Mirrorwall Listener Owner =="
 echo "Port: $PORT"
 echo
 
-echo "== lsof =="
+# Includes listeners owned by other users, and finds tools outside a minimal PATH.
+export PATH="$PATH:/usr/sbin:/sbin"
+
+echo "== All listeners on this port =="
+python3 ./scripts/collect-listeners.py | python3 -c '
+import json, sys
+found = [x for x in json.load(sys.stdin)["listeners"] if str(x["port"]) == sys.argv[1]]
+for x in found:
+    print(x["process"], "pid=" + x["pid"], x["bind"], "source=" + x["source"])
+if not found:
+    print("None found.")
+' "$PORT"
+echo
+
+echo "== lsof (your own processes only) =="
 lsof -nP -iTCP:"$PORT" -sTCP:LISTEN || true
 
 echo
@@ -20,7 +34,7 @@ echo "== Process detail =="
 pids="$(lsof -nP -iTCP:"$PORT" -sTCP:LISTEN -t 2>/dev/null | sort -u || true)"
 
 if [ -z "$pids" ]; then
-  echo "No listening process found for port $PORT."
+  echo "No process of yours is listening on port $PORT."
   exit 0
 fi
 

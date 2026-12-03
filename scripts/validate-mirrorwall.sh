@@ -11,6 +11,7 @@ required_files=(
   inventory/assets.yaml
   inventory/services.yaml
   inventory/allowed-listeners.yaml
+  inventory/allowed-listeners.ci.yaml
   deception/canary-map.yaml
   detections/rules.yaml
   scripts/audit-exposure.sh
@@ -26,6 +27,7 @@ required_files=(
   scripts/audit-all.sh
   scripts/classify-exposure.sh
   scripts/classify-exposure-json.sh
+  scripts/collect-listeners.py
   scripts/listener-owner.sh
   scripts/allowlist-expired.sh
   scripts/risk-score.sh

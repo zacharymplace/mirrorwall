@@ -1,0 +1,11 @@
+# Read only on GitHub-hosted Actions runners, on top of allowed-listeners.yaml.
+# It is ignored on your own machines and on self-hosted runners. Only list listeners
+# that belong to the hosted runner image.
+ci_allowed_listeners:
+  - id: ci-hosted-runner-ssh
+    process: launchd
+    port: 22
+    bind: wildcard
+    risk_override: REVIEW
+    reason: "SSH on the GitHub-hosted macOS runner. Not an approval for any machine you operate."
+    expires: "2027-03-02"
