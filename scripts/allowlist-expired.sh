@@ -3,36 +3,46 @@ set -euo pipefail
 
 python3 - <<'PY'
 import json
+import os
 from datetime import date, datetime
 from pathlib import Path
 
-path = Path("inventory/allowed-listeners.yaml")
+# The CI entries describe GitHub's hosted runner image, so they must never apply to a
+# machine you operate, including a self-hosted runner.
+def allowlist_paths():
+    paths = [Path("inventory/allowed-listeners.yaml")]
+    if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted":
+        paths.append(Path("inventory/allowed-listeners.ci.yaml"))
+    return paths
+
 today = date.today()
 
 def load_allowlist():
     items = []
-    current = None
 
-    if not path.exists():
-        return items
-
-    for raw in path.read_text().splitlines():
-        s = raw.strip()
-        if not s or s.startswith("#"):
+    for path in allowlist_paths():
+        if not path.exists():
             continue
 
-        if s.startswith("- id:"):
-            if current:
-                items.append(current)
-            current = {"id": s.split(":", 1)[1].strip().strip('"')}
-            continue
+        current = None
 
-        if current and ":" in s:
-            k, v = s.split(":", 1)
-            current[k.strip()] = v.strip().strip('"')
+        for raw in path.read_text().splitlines():
+            s = raw.strip()
+            if not s or s.startswith("#"):
+                continue
 
-    if current:
-        items.append(current)
+            if s.startswith("- id:"):
+                if current:
+                    items.append(current)
+                current = {"id": s.split(":", 1)[1].strip().strip('"')}
+                continue
+
+            if current and ":" in s:
+                k, v = s.split(":", 1)
+                current[k.strip()] = v.strip().strip('"')
+
+        if current:
+            items.append(current)
 
     return items
 

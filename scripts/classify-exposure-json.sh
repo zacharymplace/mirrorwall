@@ -2,30 +2,38 @@
 set -euo pipefail
 
 python3 - <<'PY'
-import json, subprocess
+import json, os, subprocess
 from pathlib import Path
 
 SENSITIVE_PORTS = {22, 5000, 5678, 7000, 9090, 9443}
-ALLOWLIST_PATH = Path("inventory/allowed-listeners.yaml")
+
+# The CI entries describe GitHub's hosted runner image, so they must never apply to a
+# machine you operate, including a self-hosted runner.
+def allowlist_paths():
+    paths = [Path("inventory/allowed-listeners.yaml")]
+    if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted":
+        paths.append(Path("inventory/allowed-listeners.ci.yaml"))
+    return paths
 
 def load_allowlist():
     items = []
-    current = None
-    if not ALLOWLIST_PATH.exists():
-        return items
-    for raw in ALLOWLIST_PATH.read_text().splitlines():
-        s = raw.strip()
-        if not s or s.startswith("#"):
+    for path in allowlist_paths():
+        if not path.exists():
             continue
-        if s.startswith("- id:"):
-            if current:
-                items.append(current)
-            current = {"id": s.split(":", 1)[1].strip().strip('"')}
-        elif current and ":" in s:
-            k, v = s.split(":", 1)
-            current[k.strip()] = v.strip().strip('"')
-    if current:
-        items.append(current)
+        current = None
+        for raw in path.read_text().splitlines():
+            s = raw.strip()
+            if not s or s.startswith("#"):
+                continue
+            if s.startswith("- id:"):
+                if current:
+                    items.append(current)
+                current = {"id": s.split(":", 1)[1].strip().strip('"')}
+            elif current and ":" in s:
+                k, v = s.split(":", 1)
+                current[k.strip()] = v.strip().strip('"')
+        if current:
+            items.append(current)
     return items
 
 def collect():

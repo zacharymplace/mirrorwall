@@ -11,6 +11,7 @@ required_files=(
   inventory/assets.yaml
   inventory/services.yaml
   inventory/allowed-listeners.yaml
+  inventory/allowed-listeners.ci.yaml
   deception/canary-map.yaml
   detections/rules.yaml
   scripts/audit-exposure.sh

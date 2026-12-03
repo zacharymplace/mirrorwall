@@ -24,6 +24,13 @@ Example:
 
 Wildcard port allowlists should have short expirations and clear reasons.
 
+## CI-Only Entries
+
+`inventory/allowed-listeners.ci.yaml` covers listeners that belong to GitHub's hosted
+runner image, such as its SSH service. It is read only when `GITHUB_ACTIONS` is `true`
+and `RUNNER_ENVIRONMENT` is `github-hosted`, so it never approves anything on your own
+machines or on a self-hosted runner. Its entries expire and need review like any other.
+
 ## Local Canary Overlays
 
 Use `./bin/mirrorwall canary:overlay:init` to create ignored local files under `.mirrorwall.local/`.

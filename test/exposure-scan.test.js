@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const { createFixtureRepo, writeFile, runMirrorwall } = require("./helpers/repo");
+const { createFixtureRepo, writeFile, runMirrorwall, isoDatePlusDays } = require("./helpers/repo");
 
 // All listener output below is synthetic. Never paste a real machine's output here.
 const LSOF = `COMMAND PID USER FD TYPE DEVICE SIZE/OFF NODE NAME
@@ -43,7 +43,13 @@ function fakeTools(cwd, outputs) {
     fs.chmodSync(path.join(cwd, "fakebin", name), 0o755);
   }
   const bin = path.join(cwd, "fakebin");
-  return { PATH: `${bin}:${process.env.PATH}`, MIRRORWALL_SYSTEM_PATH: bin, MIRRORWALL_NETSTAT: "" };
+  return {
+    PATH: `${bin}:${process.env.PATH}`,
+    MIRRORWALL_SYSTEM_PATH: bin,
+    MIRRORWALL_NETSTAT: "",
+    GITHUB_ACTIONS: "",
+    RUNNER_ENVIRONMENT: "",
+  };
 }
 
 function scan(outputs, allowlist) {
@@ -131,6 +137,47 @@ test("a listing passed down by the caller is used when netstat itself returns no
   assert.equal(payload.coverage.complete, true);
   assert.equal(onPort(payload, 22).length, 1);
   fs.rmSync(cwd, { recursive: true, force: true });
+});
+
+const CI_ALLOWLIST = (expires) => `ci_allowed_listeners:
+  - id: example-ci-ssh
+    process: launchd
+    port: 22
+    bind: wildcard
+    risk_override: REVIEW
+    expires: "${expires}"
+`;
+
+function ciScan(runnerEnv, expires = isoDatePlusDays(90)) {
+  const cwd = createFixtureRepo();
+  writeFile(cwd, "inventory/allowed-listeners.ci.yaml", CI_ALLOWLIST(expires));
+  const env = { ...fakeTools(cwd, { uname: "Darwin", netstat: NETSTAT_NEW }), ...runnerEnv };
+  const exposure = JSON.parse(runMirrorwall(cwd, ["exposure:json"], env));
+  const expiry = JSON.parse(runMirrorwall(cwd, ["allowlist:expired"], env));
+  fs.rmSync(cwd, { recursive: true, force: true });
+  return { ssh: onPort(exposure, 22)[0], expiry: expiry.summary };
+}
+
+const HOSTED = { GITHUB_ACTIONS: "true", RUNNER_ENVIRONMENT: "github-hosted" };
+
+test("CI-only allowlist entries apply on a GitHub-hosted runner", () => {
+  const { ssh, expiry } = ciScan(HOSTED);
+
+  assert.deepEqual([ssh.allowed, ssh.allowlist_id, ssh.risk], [true, "example-ci-ssh", "REVIEW"]);
+  assert.equal(expiry.total_allowlisted, 1);
+});
+
+test("CI-only allowlist entries are ignored on your own machine and on self-hosted runners", () => {
+  for (const runnerEnv of [{}, { GITHUB_ACTIONS: "true", RUNNER_ENVIRONMENT: "self-hosted" }, { GITHUB_ACTIONS: "true" }]) {
+    const { ssh, expiry } = ciScan(runnerEnv);
+
+    assert.deepEqual([ssh.allowed, ssh.risk], [false, "HIGH"]);
+    assert.equal(expiry.total_allowlisted, 0);
+  }
+});
+
+test("expired CI-only entries are reported on the hosted runner", () => {
+  assert.equal(ciScan(HOSTED, isoDatePlusDays(-1)).expiry.expired, 1);
 });
 
 test("risk:explain groups listeners from either source by process, pid and port", () => {
