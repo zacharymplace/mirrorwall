@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-02T23:08:34.107Z",
+  "generated_at": "2026-12-03T02:18:05.089Z",
   "counts": {
     "objects": 7,
     "events": 7,
-    "claims": 7,
+    "claims": 8,
     "evidence": 2,
     "relationships": 6,
     "repositories": 5
   },
   "repo_health": {
     "branch": "main",
-    "head": "5dbf48a",
+    "head": "d60b834",
     "clean": false,
     "dirty_files": [
       "M atlas/index/latest.json"
@@ -64,7 +64,7 @@
       "id": "obj_atlas_repo",
       "title": "Atlas Repository",
       "branch": "main",
-      "head": "5dbf48a",
+      "head": "d60b834",
       "remote": "git@github.com:zacharymplace/atlas.git",
       "updated_at": "2026-07-03T01:08:12.882896Z",
       "path": "."

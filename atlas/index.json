@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-02T23:08:33.938Z",
+  "generated_at": "2026-12-03T02:18:04.916Z",
   "counts": {
     "objects": 7,
     "events": 7,
-    "claims": 7,
+    "claims": 8,
     "evidence": 2,
     "relationships": 6
   },
@@ -97,6 +97,12 @@
       }
     ],
     "claims": [
+      {
+        "id": "claim_acre_import_confirmed",
+        "title": "ACRE confirmed Atlas import",
+        "type": "claims",
+        "path": "atlas/claims/acre-import-confirmation.json"
+      },
       {
         "id": "claim_atlas_purpose",
         "title": "Atlas is the memory layer",
