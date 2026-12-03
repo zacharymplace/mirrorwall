@@ -21,3 +21,6 @@ baselines/
 
 # Local honey-service smoke-test logs (real logs live only on sentra-core)
 deception/honey-services/logs/
+
+# Imported Atlas snapshot: local only. This repo is public and Atlas is private.
+/atlas/
