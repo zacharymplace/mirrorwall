@@ -10,7 +10,8 @@ from pathlib import Path
 # The CI entries describe GitHub's hosted runner image, so they must never apply to a
 # machine you operate, including a self-hosted runner.
 def allowlist_paths():
-    paths = [Path("inventory/allowed-listeners.yaml")]
+    # The .mirrorwall.local file is gitignored: entries that describe only this machine.
+    paths = [Path("inventory/allowed-listeners.yaml"), Path(".mirrorwall.local/allowed-listeners.yaml")]
     if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted":
         paths.append(Path("inventory/allowed-listeners.ci.yaml"))
     return paths

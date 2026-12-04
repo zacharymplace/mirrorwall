@@ -103,7 +103,7 @@ if expired_listeners:
             "address_families": [],
             "raw_entries": ids
         },
-        "recommended_action": "Re-review each listener in inventory/allowed-listeners.yaml and update its expires date, or remove the entry if it's no longer allowed."
+        "recommended_action": "Re-review each listener in inventory/allowed-listeners.yaml (or .mirrorwall.local/allowed-listeners.yaml) and update its expires date, or remove the entry if it's no longer allowed."
     })
 
 unarmed_canaries = int(drivers.get("unarmed_canaries", drivers.get("canary_placeholders", 0)))

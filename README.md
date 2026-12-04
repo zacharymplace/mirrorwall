@@ -75,6 +75,9 @@ Reviewed listeners can be recorded in:
 inventory/allowed-listeners.yaml
 ```
 
+Entries that describe only your own machine go in the gitignored
+`.mirrorwall.local/allowed-listeners.yaml` instead (see [Allowed Listeners](docs/allowed-listeners.md)).
+
 Mirrorwall distinguishes allowed exposure from unreviewed exposure. Allowed listeners are still visible, but risk scoring focuses on unreviewed findings.
 
 ## Listener Coverage

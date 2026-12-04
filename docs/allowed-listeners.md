@@ -31,6 +31,14 @@ runner image, such as its SSH service. It is read only when `GITHUB_ACTIONS` is 
 and `RUNNER_ENVIRONMENT` is `github-hosted`, so it never approves anything on your own
 machines or on a self-hosted runner. Its entries expire and need review like any other.
 
+## Local-Only Entries
+
+`.mirrorwall.local/allowed-listeners.yaml` holds reviewed listeners that describe only
+your own machine, such as the software you chose to install. It is gitignored, so those
+entries are never published. It uses the same `allowed_listeners:` format, is read on top
+of the committed allowlist, and its entries expire and need review like any other. A
+fresh clone or CI checkout does not have it, and scoring there ignores nothing it lists.
+
 ## Local Canary Overlays
 
 Use `./bin/mirrorwall canary:overlay:init` to create ignored local files under `.mirrorwall.local/`.

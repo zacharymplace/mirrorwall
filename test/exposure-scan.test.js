@@ -180,6 +180,37 @@ test("expired CI-only entries are reported on the hosted runner", () => {
   assert.equal(ciScan(HOSTED, isoDatePlusDays(-1)).expiry.expired, 1);
 });
 
+const LOCAL_ALLOWLIST = (expires) => `allowed_listeners:
+  - id: example-local-service
+    process: exampled
+    port: "*"
+    bind: wildcard
+    risk_override: REVIEW
+    expires: "${expires}"
+`;
+
+function localScan(expires) {
+  const cwd = createFixtureRepo();
+  writeFile(cwd, "inventory/allowed-listeners.yaml", "allowed_listeners:\n");
+  writeFile(cwd, ".mirrorwall.local/allowed-listeners.yaml", LOCAL_ALLOWLIST(expires));
+  const env = fakeTools(cwd, { uname: "Darwin", netstat: NETSTAT_NEW });
+  const exposure = JSON.parse(runMirrorwall(cwd, ["exposure:json"], env));
+  const expiry = JSON.parse(runMirrorwall(cwd, ["allowlist:expired"], env));
+  fs.rmSync(cwd, { recursive: true, force: true });
+  return { listeners: onPort(exposure, 7000), expiry: expiry.summary };
+}
+
+test("local-only allowlist entries apply alongside the committed allowlist", () => {
+  const { listeners, expiry } = localScan(isoDatePlusDays(90));
+
+  assert.deepEqual(listeners.map((f) => f.allowlist_id), ["example-local-service", "example-local-service"]);
+  assert.equal(expiry.total_allowlisted, 1);
+});
+
+test("expired local-only entries are reported", () => {
+  assert.equal(localScan(isoDatePlusDays(-1)).expiry.expired, 1);
+});
+
 test("risk:explain groups listeners from either source by process, pid and port", () => {
   const cwd = createFixtureRepo();
   const env = fakeTools(cwd, { uname: "Darwin", lsof: LSOF, netstat: NETSTAT_NEW });
